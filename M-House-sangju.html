@@ -180,7 +180,7 @@ h1,h2,h3{font-family:'NoonnuBasicGothic','Pretendard',sans-serif;font-weight:700
     var k=phList.findIndex(function(x){return x.src===g.getAttribute('src');});if(k>-1)bind(g,k);});
 })();
 </script>
-<style>#yh-mm[hidden]{display:none!important}#yh-mm a:focus-visible{outline:2px solid #FFFFFF;outline-offset:-3px}</style>
+<style>#yh-mm[hidden]{display:none!important}#yh-mm a:focus-visible{outline:2px solid #FF4100;outline-offset:-3px}</style>
 <script>
 (function(){
   var btn=document.querySelector('button[aria-label="메뉴 열기"]'); if(!btn) return;
@@ -189,7 +189,7 @@ h1,h2,h3{font-family:'NoonnuBasicGothic','Pretendard',sans-serif;font-weight:700
   var pill=btn.parentElement; while(pill && pill!==hd && pill.parentElement!==hd) pill=pill.parentElement;
   if(!pill||pill===hd) pill=btn.parentElement;
   pill.style.position='relative'; pill.style.zIndex='92';
-  pill.insertAdjacentHTML('beforeend', '<nav id="yh-mm" aria-label="메뉴" hidden style="position:absolute;z-index:1;box-sizing:border-box;overflow:hidden;background:#FF4100;border:1px solid #C8C7C0;border-radius:26px;box-shadow:0 14px 34px rgba(60,30,10,0.30)"><div class="yh-mm-list" style="display:flex;flex-direction:column;gap:2px;padding:0 8px 8px"><a href="M-Houses.html" aria-current="page" style="display:flex;align-items:center;gap:10px;min-height:48px;padding:0 16px;border-radius:999px;text-decoration:none;font-size:17px;font-weight:800;letter-spacing:-0.02em;white-space:nowrap;background:#FFFFFF;color:#FF4100;">유휴하우스<span aria-hidden="true" style="margin-left:auto;font-size:15px;color:#FF4100">→</span></a><a href="M-Solution.html" style="display:flex;align-items:center;gap:10px;min-height:48px;padding:0 16px;border-radius:999px;text-decoration:none;font-size:17px;font-weight:800;letter-spacing:-0.02em;white-space:nowrap;color:#FFFFFF;">빈집 맡기기<span aria-hidden="true" style="margin-left:auto;font-size:15px;color:rgba(255,255,255,0.75)">→</span></a><a href="M-Stories.html" style="display:flex;align-items:center;gap:10px;min-height:48px;padding:0 16px;border-radius:999px;text-decoration:none;font-size:17px;font-weight:800;letter-spacing:-0.02em;white-space:nowrap;color:#FFFFFF;">동네이야기<span aria-hidden="true" style="margin-left:auto;font-size:15px;color:rgba(255,255,255,0.75)">→</span></a><a href="M-Consult.html" style="display:flex;align-items:center;gap:10px;min-height:48px;padding:0 16px;border-radius:999px;text-decoration:none;font-size:17px;font-weight:800;letter-spacing:-0.02em;white-space:nowrap;color:#FFFFFF;">상담하기<span aria-hidden="true" style="margin-left:auto;font-size:15px;color:rgba(255,255,255,0.75)">→</span></a></div></nav>');
+  pill.insertAdjacentHTML('beforeend', '<nav id="yh-mm" aria-label="메뉴" hidden style="position:absolute;z-index:1;box-sizing:border-box;overflow:hidden;background:#FFFFFF;border:1px solid #C8C7C0;border-radius:26px;box-shadow:0 14px 34px rgba(60,30,10,0.22)"><div class="yh-mm-list" style="display:flex;flex-direction:column;gap:2px;padding:0 8px 8px"><a href="M-Houses.html" aria-current="page" style="display:flex;align-items:center;gap:10px;min-height:48px;padding:0 16px;border-radius:999px;text-decoration:none;font-size:17px;font-weight:800;letter-spacing:-0.02em;white-space:nowrap;background:#FF4100;color:#FFFFFF;">유휴하우스<span aria-hidden="true" style="margin-left:auto;font-size:15px;color:#FFFFFF">→</span></a><a href="M-Solution.html" style="display:flex;align-items:center;gap:10px;min-height:48px;padding:0 16px;border-radius:999px;text-decoration:none;font-size:17px;font-weight:800;letter-spacing:-0.02em;white-space:nowrap;color:#111111;">빈집 맡기기<span aria-hidden="true" style="margin-left:auto;font-size:15px;color:#8A8A8A">→</span></a><a href="M-Stories.html" style="display:flex;align-items:center;gap:10px;min-height:48px;padding:0 16px;border-radius:999px;text-decoration:none;font-size:17px;font-weight:800;letter-spacing:-0.02em;white-space:nowrap;color:#111111;">동네이야기<span aria-hidden="true" style="margin-left:auto;font-size:15px;color:#8A8A8A">→</span></a><a href="M-Consult.html" style="display:flex;align-items:center;gap:10px;min-height:48px;padding:0 16px;border-radius:999px;text-decoration:none;font-size:17px;font-weight:800;letter-spacing:-0.02em;white-space:nowrap;color:#111111;">상담하기<span aria-hidden="true" style="margin-left:auto;font-size:15px;color:#8A8A8A">→</span></a></div></nav>');
   var nav=document.getElementById('yh-mm'), list=nav.querySelector('.yh-mm-list');
   var reduce=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var OPEN='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"></path></svg>';
@@ -216,18 +216,18 @@ h1,h2,h3{font-family:'NoonnuBasicGothic','Pretendard',sans-serif;font-weight:700
         nav.style.width=g.bw+'px'; nav.style.height=g.bh+'px'; nav.style.borderRadius=(g.bh/2)+'px';
         list.style.opacity='0'; list.style.transform='translateY(-6px)';
         void nav.offsetWidth;
-        nav.style.transition='width .5s '+SPRING+', height .55s '+SPRING+', border-radius .45s ease';
-        list.style.transition='opacity .22s ease .14s, transform .45s '+SPRING+' .14s';
+        nav.style.transition='width .3s '+SPRING+', height .34s '+SPRING+', border-radius .26s ease';
+        list.style.transition='opacity .16s ease .07s, transform .3s '+SPRING+' .07s';
         nav.style.width=W+'px'; nav.style.height=fullH+'px'; nav.style.borderRadius='26px';
         list.style.opacity='1'; list.style.transform='none';
       }
     } else {
       if(reduce){ nav.hidden=true; }
       else {
-        list.style.transition='opacity .1s ease'; list.style.opacity='0';
-        nav.style.transition='width .24s cubic-bezier(.4,0,.7,.2), height .24s cubic-bezier(.4,0,.7,.2), border-radius .24s ease';
+        list.style.transition='opacity .08s ease'; list.style.opacity='0';
+        nav.style.transition='width .16s cubic-bezier(.4,0,.7,.2), height .16s cubic-bezier(.4,0,.7,.2), border-radius .16s ease';
         nav.style.width=g.bw+'px'; nav.style.height=g.bh+'px'; nav.style.borderRadius=(g.bh/2)+'px';
-        nav._t=setTimeout(function(){ nav.hidden=true; }, 250);
+        nav._t=setTimeout(function(){ nav.hidden=true; }, 170);
       }
     }
     nav._open=o; btnOn(o); btn.setAttribute('aria-expanded',o?'true':'false');
