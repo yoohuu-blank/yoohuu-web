@@ -6,4 +6,4 @@
 - 첫 화면: `index.html`(데스크톱), `MobileE.html`(모바일)
 - 예전 아임웹 주소(`/yoohuu16`, `/80`, `/house` 등)는 폴더 안 `index.html`이 새 페이지로 넘겨준다.
 - AI 빈집 분석은 추후 서비스 예정이라 입력창을 막아 두었고, `ReportE.html`/`M-ReportE.html` 분석 샘플만 볼 수 있다.
-- 상담 신청 폼은 FormSubmit(https://formsubmit.co)으로 yoohuu@blankin.net 에 메일을 보낸다. 처음 한 번은 그 메일함에 온 활성화(Activate) 메일을 눌러야 접수가 시작된다. 실패하면 메일 앱·전화로 안내한다.
+- 상담 신청 폼은 구글 앱스스크립트 웹 앱(코드: 저장소 밖 consult-yoohuu.gs)으로 보낸다. 구글 시트 “유휴 홈페이지 상담 신청”에 한 줄씩 쌓이고 yoohuu@blankin.net 으로 알림 메일이 간다. 접수되면 확인 창이 뜬다.

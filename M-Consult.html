@@ -130,19 +130,33 @@ h1,h2,h3{font-family:'NoonnuBasicGothic','Pretendard',sans-serif;font-weight:700
 </footer>
 
 </div>
+<style>
+#yh-ok{position:fixed;inset:0;z-index:9999;background:rgba(17,17,17,.6);display:none;align-items:center;justify-content:center;padding:20px}
+#yh-ok.on{display:flex}
+#yh-ok .box{width:min(420px,100%);background:#fff;border-radius:28px;padding:36px 28px 28px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.25);font-family:Pretendard,system-ui,sans-serif;color:#111;word-break:keep-all}
+#yh-ok .ic{width:64px;height:64px;margin:0 auto 18px;border-radius:999px;background:#FF4100;color:#fff;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:900}
+#yh-ok h2{margin:0 0 10px;font-size:24px;letter-spacing:-.02em}
+#yh-ok p{margin:0;font-size:15px;line-height:1.7;color:#3D3D3D}
+#yh-ok button{margin-top:24px;width:100%;height:52px;border:0;border-radius:999px;background:#111;color:#fff;font:800 16px/1 Pretendard,system-ui,sans-serif;cursor:pointer}
+</style>
+<div id="yh-ok" role="dialog" aria-modal="true" aria-labelledby="yh-ok-t"><div class="box"><div class="ic" aria-hidden="true">✓</div><h2 id="yh-ok-t">상담 신청이 접수됐어요</h2><p>보내 주신 내용을 유휴가 확인하고<br>적어 주신 연락처로 연락드릴게요.</p><button type="button">확인</button></div></div>
 <script>
 (function(){
-  var ENDPOINT='https://formsubmit.co/ajax/yoohuu@blankin.net', MAIL='yoohuu@blankin.net';
+  var URL_='https://script.google.com/macros/s/AKfycbzdGIpqHwKB_OV1u26pm_hnQy-N-_rbJhpwl21gl-wk6OtUgtshp3wqs-QmXHI2mtM/exec';
   var form=document.querySelector('form[aria-labelledby="consult-title"]'); if(!form) return;
   var btn=[].slice.call(form.querySelectorAll('button')).pop(); if(!btn) return;
   var agree=form.querySelector('input[type="checkbox"]');
-  var hp=document.createElement('input'); hp.type='text'; hp.name='_honey'; hp.tabIndex=-1; hp.autocomplete='off';
+  var hp=document.createElement('input'); hp.type='text'; hp.name='website'; hp.tabIndex=-1; hp.autocomplete='off';
   hp.setAttribute('aria-hidden','true'); hp.style.cssText='position:absolute;left:-9999px;width:1px;height:1px;opacity:0';
   form.appendChild(hp);
   var st=document.createElement('p'); st.setAttribute('role','status'); st.setAttribute('aria-live','polite');
-  st.style.cssText='margin:-6px 0 0;font-size:15px;font-weight:700;line-height:1.55;word-break:keep-all;display:none';
+  st.style.cssText='margin:-6px 0 0;font-size:15px;font-weight:700;line-height:1.55;word-break:keep-all;display:none;color:#C42B00';
   btn.parentNode.insertBefore(st, btn.nextSibling);
-  function say(t,ok){st.style.display='block';st.style.color=ok?'#1F6B4F':'#C42B00';st.innerHTML=t;}
+  var ok=document.getElementById('yh-ok'), okBtn=ok.querySelector('button');
+  function closeOk(){ok.classList.remove('on');document.documentElement.style.overflow='';btn.focus();}
+  okBtn.onclick=closeOk; ok.addEventListener('click',function(e){if(e.target===ok)closeOk();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ok.classList.contains('on'))closeOk();});
+  function say(t){st.style.display=t?'block':'none';st.innerHTML=t||'';}
   function v(id){var e=document.getElementById(id);return e?e.value.trim():'';}
   form.addEventListener('submit',function(e){e.preventDefault();btn.click();});
   btn.addEventListener('click',function(){
@@ -150,22 +164,17 @@ h1,h2,h3{font-family:'NoonnuBasicGothic','Pretendard',sans-serif;font-weight:700
     var miss=[]; if(!name)miss.push('성함'); if(!contact)miss.push('연락처'); if(!addr)miss.push('빈집 주소');
     if(miss.length){say('꼭 적어 주세요: '+miss.join(', '));var f=document.getElementById(!name?'cs-name':!contact?'cs-contact':'cs-addr');if(f)f.focus();return;}
     if(agree&&!agree.checked){say('개인정보 수집·이용에 동의해 주세요.');agree.focus();return;}
-    if(hp.value){return;}
-    var label=btn.textContent; btn.disabled=true; btn.textContent='보내는 중…'; btn.style.opacity='0.6'; st.style.display='none';
-    var body='성함: '+name+'\n연락처: '+contact+'\n빈집 주소: '+addr+'\n\n'+msg;
-    var mailto='mailto:'+MAIL+'?subject='+encodeURIComponent('[빈집 상담] '+name)+'&body='+encodeURIComponent(body);
-    fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body:JSON.stringify({'성함':name,'연락처':contact,'빈집 주소':addr,'하고 싶은 말':msg||'(없음)','보낸 곳':location.href,
-        _subject:'[유휴 빈집 상담] '+name+' · '+addr,_template:'table',_captcha:'false',_replyto:/@/.test(contact)?contact:''})})
-    .then(function(r){return r.json().catch(function(){return {};}).then(function(j){return r.ok&&String(j.success)==='true';});})
-    .catch(function(){return false;})
-    .then(function(ok){
+    if(hp.value) return;
+    var label=btn.textContent; btn.disabled=true; btn.textContent='보내는 중…'; btn.style.opacity='0.6'; say('');
+    fetch(URL_,{method:'POST',body:new URLSearchParams({name:name,contact:contact,addr:addr,msg:msg,website:hp.value,page:location.href})})
+    .then(function(r){return r.json();}).then(function(j){return !!(j&&j.ok);}).catch(function(){return false;})
+    .then(function(good){
       btn.disabled=false; btn.textContent=label; btn.style.opacity='';
-      if(ok){
-        [].slice.call(form.querySelectorAll('input,textarea')).forEach(function(el){if(el.type==='checkbox')el.checked=false;else el.value='';});
-        say('상담 신청이 접수됐어요. 유휴가 확인하고 적어 주신 연락처로 연락드릴게요.',true);
+      if(good){
+        [].slice.call(form.querySelectorAll('input,textarea')).forEach(function(el){if(el===hp)return;if(el.type==='checkbox')el.checked=false;else el.value='';});
+        ok.classList.add('on'); document.documentElement.style.overflow='hidden'; okBtn.focus();
       } else {
-        say('지금은 신청서를 보내지 못했어요. <a href="'+mailto+'" style="color:inherit">메일로 보내기</a> 또는 전화 <a href="tel:07076784623" style="color:inherit">070-7678-4623</a>으로 연락해 주세요.');
+        say('지금은 신청서를 보내지 못했어요. 잠시 후 다시 시도하시거나 전화 <a href="tel:07076784623" style="color:inherit">070-7678-4623</a>, 메일 <a href="mailto:yoohuu@blankin.net" style="color:inherit">yoohuu@blankin.net</a>으로 연락해 주세요.');
       }
     });
   });
