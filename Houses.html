@@ -281,12 +281,12 @@ h1,h2,h3{font-family:'NoonnuBasicGothic','Pretendard',sans-serif;font-weight:700
     if(!kids.every(function(k){ return /^\s*0?\d/.test(k.textContent); })) return;
     var onIdx=kids.indexOf(on[0]); var offItem=kids[onIdx===0?1:0];
     var ON=snap(on[0]), OFF=snap(offItem);
-    var T='transition: background-color .45s ease, color .45s ease;';
+    var T='transition: background-color .3s ease, color .3s ease;';
     ON['']+=T; OFF['']+=T;
     var cur=0, timer=null;
     function show(n){ kids.forEach(function(k,i){ apply(k, i===n?ON:OFF); }); cur=n; }
     show(0);
-    function start(){ if(!timer) timer=setInterval(function(){ show((cur+1)%kids.length); }, 1800); }
+    function start(){ if(!timer) timer=setInterval(function(){ show((cur+1)%kids.length); }, 1000); }
     function stop(){ clearInterval(timer); timer=null; }
     if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ es.forEach(function(e){ e.isIntersecting?start():stop(); }); }, {threshold:0.3}).observe(ol); } else start();
   });
