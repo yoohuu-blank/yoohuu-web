@@ -25,7 +25,7 @@ h1,h2,h3{font-family:'NoonnuBasicGothic','Pretendard',sans-serif;font-weight:700
 <div style="background-color: #F1EEE6; background-image: linear-gradient(transparent 27px, rgba(90,70,40,0.11) 27px, rgba(90,70,40,0.11) 28px); background-size: 100% 28px; color: #111111; font-family: 'Pretendard', 'Noto Sans KR', system-ui, sans-serif; width: 390px; font-size: 15px; line-height: 1.6; word-break: keep-all; overflow: hidden; overflow: clip; display: flow-root;">
 
 <!-- ===== Header ===== -->
-<header style="position: sticky; top: 4px; z-index: 80; margin-top: 14px; padding: 0 12px;">
+<header style="position: sticky; top: 8px; z-index: 80; margin-top: 14px; padding: 0 12px;">
 <div style="height: 56px; padding: 0 6px 0 18px; display: flex; align-items: center; gap: 8px; background: #FFFFFF; border: 1px solid #C8C7C0; border-radius: 999px; box-shadow: 0 8px 22px rgba(80,60,30,0.14);">
 <a href="MobileE.html" style="display: flex; margin-right: auto;"><img src="assets/f61f86d2a6cbd3c18e62fdd9d822043b.png" alt="유휴 홈" style="width: 60px; height: auto; display: block;"></a>
 <a href="M-Consult.html" style="height: 40px; padding: 0 14px; display: inline-flex; align-items: center; border-radius: 999px; background: #111111; color: #FFFFFF; font-size: 13px; font-weight: 800; text-decoration: none; box-shadow: 0 4px 10px rgba(80,60,30,0.16);">상담하기</a>
@@ -298,6 +298,31 @@ h1,h2,h3{font-family:'NoonnuBasicGothic','Pretendard',sans-serif;font-weight:700
 </footer>
 
 </div>
+<script>
+(function(){
+  var ORANGE='rgb(255, 65, 0)';
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  function sig(el, root){ var p=[]; while(el && el!==root){ var par=el.parentElement; var i=[].indexOf.call(par.children, el);
+      p.unshift(el.tagName + ((par.tagName==='UL'||par.tagName==='OL') ? '*' : ':'+i)); el=par; } return p.join('>'); }
+  function snap(item){ var m={'':item.getAttribute('style')||''}; item.querySelectorAll('*').forEach(function(e){ var k=sig(e,item); if(!(k in m)) m[k]=e.getAttribute('style')||''; }); return m; }
+  function apply(item, m){ if('' in m) item.setAttribute('style', m['']); item.querySelectorAll('*').forEach(function(e){ var k=sig(e,item); if(k in m) e.setAttribute('style', m[k]); }); }
+  [].forEach.call(document.querySelectorAll('ol'), function(ol){
+    var kids=[].slice.call(ol.children); if(kids.length<3||kids.length>6) return;
+    var on=kids.filter(function(k){ return getComputedStyle(k).backgroundColor===ORANGE; }); if(on.length!==1) return;
+    if(!kids.every(function(k){ return /^\s*0?\d/.test(k.textContent); })) return;
+    var onIdx=kids.indexOf(on[0]); var offItem=kids[onIdx===0?1:0];
+    var ON=snap(on[0]), OFF=snap(offItem);
+    var T='transition: background-color .45s ease, color .45s ease;';
+    ON['']+=T; OFF['']+=T;
+    var cur=0, timer=null;
+    function show(n){ kids.forEach(function(k,i){ apply(k, i===n?ON:OFF); }); cur=n; }
+    show(0);
+    function start(){ if(!timer) timer=setInterval(function(){ show((cur+1)%kids.length); }, 1800); }
+    function stop(){ clearInterval(timer); timer=null; }
+    if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ es.forEach(function(e){ e.isIntersecting?start():stop(); }); }, {threshold:0.3}).observe(ol); } else start();
+  });
+})();
+</script>
 <style>#yh-mm[hidden],#yh-mm-bg[hidden]{display:none!important}</style>
 <script>
 (function(){
