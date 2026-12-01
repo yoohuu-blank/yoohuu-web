@@ -348,9 +348,10 @@ h1,h2,h3{font-family:'NoonnuBasicGothic','Pretendard',sans-serif;font-weight:700
 </section>
 
 <!-- ===== Load more ===== -->
-<section style="padding-top: 36px; display: flex; flex-direction: column; align-items: center; gap: 12px;">
+<section id="yh-more-sec" style="padding-top: 36px; display: flex; flex-direction: column; align-items: center; gap: 12px;">
 
-<span style="font-size: 14px; font-weight: 700; color: #6B6B6B;">21 / 21</span>
+<button type="button" id="yh-more" style="height: 56px; padding: 0 34px; font-size: 16px; border: 0; border-radius: 999px; background: #111111; font-family: inherit; font-weight: 800; color: #FFFFFF; cursor: pointer; box-shadow: 0 4px 10px rgba(80,60,30,0.16);">이야기 더 보기</button>
+<span id="yh-count" style="font-size: 14px; font-weight: 700; color: #6B6B6B;">21 / 21</span>
 </section>
 
 <!-- ===== Share your story ===== -->
@@ -417,5 +418,22 @@ h1,h2,h3{font-family:'NoonnuBasicGothic','Pretendard',sans-serif;font-weight:700
 </footer>
 
 </div>
+<script>
+(function(){
+  var PER=5, sec=document.getElementById('yh-more-sec'); if(!sec) return;
+  var list=sec.previousElementSibling; while(list && list.tagName!=='SECTION') list=list.previousElementSibling;
+  if(!list) return;
+  var cards=[].slice.call(list.children).filter(function(a){return a.tagName==='A';});
+  var btn=document.getElementById('yh-more'), cnt=document.getElementById('yh-count'), shown=0;
+  function show(n){
+    shown=Math.min(cards.length,n);
+    cards.forEach(function(c,i){ c.style.display = i<shown ? '' : 'none'; });
+    if(cnt) cnt.textContent=shown+' / '+cards.length;
+    if(btn) btn.style.display = shown<cards.length ? '' : 'none';
+  }
+  btn.addEventListener('click',function(){ var first=shown; show(shown+PER); if(cards[first]){ var a=cards[first]; try{a.focus({preventScroll:true});}catch(e){} } });
+  show(PER);
+})();
+</script>
 </body>
 </html>
