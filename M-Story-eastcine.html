@@ -229,15 +229,15 @@ h1,h2,h3{font-family:'NoonnuBasicGothic','Pretendard',sans-serif;font-weight:700
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&nav._open){ set(false); btn.focus(); } });
 })();
 </script>
-<!-- yh-motion: 카드가 스크롤에 맞춰 아래에서 가볍게 올라오고, 링크 카드는 커서를 올리면 위쪽을 축으로 딸랑딸랑 흔들림 -->
+<!-- yh-motion: 작은·중간 카드가 스크롤에 맞춰 아래에서 부드럽게 올라오고, 링크 카드는 커서를 올리면 살짝 흔들흔들(큰 카드는 움직임 없음) -->
 <style id="yh-motion-css">
-html.yh-anim .yh-rv{opacity:0;translate:0 48px}
-html.yh-anim .yh-rv.yh-in{animation:yhUp .5s cubic-bezier(.2,.75,.3,1) both;animation-delay:var(--yh-d,0ms)}
-@keyframes yhUp{0%{opacity:0;translate:0 48px}72%{opacity:1;translate:0 -4px}100%{opacity:1;translate:0 0}}
+html.yh-anim .yh-rv{opacity:0;translate:0 36px}
+html.yh-anim .yh-rv.yh-in{animation:yhUp .45s cubic-bezier(.22,.8,.3,1) both;animation-delay:var(--yh-d,0ms)}
+@keyframes yhUp{0%{opacity:0;translate:0 36px}100%{opacity:1;translate:0 0}}
 html.yh-anim .yh-rv.yh-done{opacity:1;translate:none}
 @media (hover:hover) and (pointer:fine){
- .yh-wig.yh-wiggle{animation:yhWig .75s ease-out}
- @keyframes yhWig{0%{rotate:0deg;translate:0 0}14%{rotate:2.4deg;translate:calc(var(--yh-hh,90px) * -0.0419) 0}32%{rotate:-2deg;translate:calc(var(--yh-hh,90px) * 0.0349) 0}50%{rotate:1.4deg;translate:calc(var(--yh-hh,90px) * -0.0244) 0}66%{rotate:-0.8deg;translate:calc(var(--yh-hh,90px) * 0.0140) 0}82%{rotate:0.4deg;translate:calc(var(--yh-hh,90px) * -0.0070) 0}100%{rotate:0deg;translate:0 0}}
+ .yh-wig.yh-wiggle{animation:yhWig .7s ease-in-out}
+ @keyframes yhWig{0%{rotate:0deg}30%{rotate:1.1deg}65%{rotate:-0.8deg}100%{rotate:0deg}}
 }
 @media (prefers-reduced-motion:reduce){html.yh-anim .yh-rv{opacity:1;translate:none;animation:none!important}.yh-wig.yh-wiggle{animation:none}}
 </style>
@@ -252,7 +252,7 @@ html.yh-anim .yh-rv.yh-done{opacity:1;translate:none}
     var r=parseFloat(cs.borderTopLeftRadius)||0; if(r<14||r>44)return false;
     var bordered=parseFloat(cs.borderTopWidth)>=1||cs.boxShadow!=='none'||cs.backgroundColor==='rgb(17, 17, 17)'||cs.backgroundColor==='rgb(255, 65, 0)';
     if(!bordered)return false;
-    var w=el.offsetWidth,h=el.offsetHeight; return w>=150&&h>=100;
+    var w=el.offsetWidth,h=el.offsetHeight; if(w<150||h<100)return false; var desk=innerWidth>=768; if(h>innerHeight*(desk?0.6:0.5))return false; if(desk&&w>560)return false; return true;
   }
   var all=[].slice.call(document.querySelectorAll('a,div,aside,article,section'));
   var cards=[];
@@ -263,7 +263,7 @@ html.yh-anim .yh-rv.yh-done{opacity:1;translate:none}
   cards.forEach(function(el){
     if(el.tagName==='A'&&el.getAttribute('href')){
       el.classList.add('yh-wig');
-      el.addEventListener('mouseenter',function(){if(el.classList.contains('yh-rv')&&!el.classList.contains('yh-done'))return;el.style.setProperty('--yh-hh',(el.offsetHeight/2)+'px');el.classList.remove('yh-wiggle');void el.offsetWidth;el.classList.add('yh-wiggle');});
+      el.addEventListener('mouseenter',function(){if(el.classList.contains('yh-rv')&&!el.classList.contains('yh-done'))return;el.classList.remove('yh-wiggle');void el.offsetWidth;el.classList.add('yh-wiggle');});
       el.addEventListener('animationend',function(e){if(e.animationName==='yhWig')el.classList.remove('yh-wiggle');});
     }
   });
