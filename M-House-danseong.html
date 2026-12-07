@@ -229,8 +229,8 @@ h1,h2,h3{font-family:'NoonnuBasicGothic','Pretendard',sans-serif;font-weight:700
 <!-- yh-motion: 카드가 스크롤에 맞춰 화면 아래 바깥에서 날아 올라와 통통 자리 잡고(페이드 없음), 링크 카드는 커서를 올리면 살짝 흔들흔들(큰 카드는 동네이야기 카드만 작게) -->
 <style id="yh-motion-css">
 html.yh-anim .yh-rv{visibility:hidden}
-html.yh-anim .yh-rv.yh-in{visibility:visible;animation:yhFly .78s cubic-bezier(.22,.9,.32,1) both;animation-delay:var(--yh-d,0ms)}
-@keyframes yhFly{0%{translate:0 var(--yh-y,120vh)}55%{translate:0 -9px}75%{translate:0 4px}90%{translate:0 -1px}100%{translate:0 0}}
+html.yh-anim .yh-rv.yh-in{visibility:visible;animation:yhFly .6s cubic-bezier(.22,.9,.32,1) both;animation-delay:var(--yh-d,0ms)}
+@keyframes yhFly{0%{translate:0 var(--yh-y,120vh)}72%{translate:0 -5px}86%{translate:0 2px}100%{translate:0 0}}
 html.yh-anim .yh-rv.yh-done{visibility:visible;translate:none}
 @media (hover:hover) and (pointer:fine){
  .yh-wig.yh-wiggle{animation:yhWig .7s ease-in-out}
