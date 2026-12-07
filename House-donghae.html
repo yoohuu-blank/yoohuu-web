@@ -218,6 +218,8 @@ html.yh-anim .yh-rv.yh-done{opacity:1;translate:none}
 @media (hover:hover) and (pointer:fine){
  .yh-wig.yh-wiggle{animation:yhWig .7s ease-in-out}
  @keyframes yhWig{0%{rotate:0deg}30%{rotate:1.1deg}65%{rotate:-0.8deg}100%{rotate:0deg}}
+ .yh-wig[data-yh-big].yh-wiggle{animation-name:yhWigBig}
+ @keyframes yhWigBig{0%{rotate:0deg}30%{rotate:0.6deg}65%{rotate:-0.45deg}100%{rotate:0deg}}
 }
 @media (prefers-reduced-motion:reduce){html.yh-anim .yh-rv{opacity:1;translate:none;animation:none!important}.yh-wig.yh-wiggle{animation:none}}
 </style>
@@ -241,10 +243,10 @@ html.yh-anim .yh-rv.yh-done{opacity:1;translate:none}
   if(!cards.length)return;
   // 링크 카드: 커서를 올리면 좌우로 한 번
   cards.forEach(function(el){
-    if(el.tagName==='A'&&el.getAttribute('href')&&!el.hasAttribute('data-yh-big')){
+    if(el.tagName==='A'&&el.getAttribute('href')){
       el.classList.add('yh-wig');
       el.addEventListener('mouseenter',function(){if(el.classList.contains('yh-rv')&&!el.classList.contains('yh-done'))return;el.classList.remove('yh-wiggle');void el.offsetWidth;el.classList.add('yh-wiggle');});
-      el.addEventListener('animationend',function(e){if(e.animationName==='yhWig')el.classList.remove('yh-wiggle');});
+      el.addEventListener('animationend',function(e){if(e.animationName==='yhWig'||e.animationName==='yhWigBig')el.classList.remove('yh-wiggle');});
     }
   });
   if(reduce)return;
