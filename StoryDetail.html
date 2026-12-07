@@ -186,22 +186,19 @@ h1,h2,h3{font-family:'NoonnuBasicGothic','Pretendard',sans-serif;font-weight:700
 </footer>
 
 </div>
-<!-- yh-motion: 카드가 스크롤에 맞춰 화면 아래 바깥에서 밀려 올라오고(페이드 없음), 링크 카드는 커서를 올리면 살짝 흔들흔들(큰 카드는 동네이야기 카드만 작게) -->
+<!-- yh-motion: 카드가 스크롤에 맞춰 화면 아래 바깥에서 슝 날아 올라오고(페이드 없음), 링크 카드는 커서를 올리면 살짝 흔들흔들(큰 카드는 동네이야기 카드만 작게) -->
 <style id="yh-motion-css">
-html.yh-anim .yh-rv{translate:0 90px}
-html.yh-anim .yh-rv.yh-in{animation:yhUp .55s cubic-bezier(.2,.7,.3,1) both;animation-delay:var(--yh-d,0ms)}
-@keyframes yhUp{0%{translate:0 90px}100%{translate:0 0}}
-html.yh-anim .yh-rv[data-yh-big]{translate:0 60px}
-html.yh-anim .yh-rv[data-yh-big].yh-in{animation-name:yhUpBig}
-@keyframes yhUpBig{0%{translate:0 60px}100%{translate:0 0}}
-html.yh-anim .yh-rv.yh-done{translate:none}
+html.yh-anim .yh-rv{visibility:hidden}
+html.yh-anim .yh-rv.yh-in{visibility:visible;animation:yhFly .6s cubic-bezier(.16,.84,.3,1) both;animation-delay:var(--yh-d,0ms)}
+@keyframes yhFly{0%{translate:0 var(--yh-y,120vh)}100%{translate:0 0}}
+html.yh-anim .yh-rv.yh-done{visibility:visible;translate:none}
 @media (hover:hover) and (pointer:fine){
  .yh-wig.yh-wiggle{animation:yhWig .7s ease-in-out}
  @keyframes yhWig{0%{rotate:0deg}30%{rotate:1.1deg}65%{rotate:-0.8deg}100%{rotate:0deg}}
  .yh-wig[data-yh-big].yh-wiggle{animation-name:yhWigBig}
  @keyframes yhWigBig{0%{rotate:0deg}30%{rotate:0.6deg}65%{rotate:-0.45deg}100%{rotate:0deg}}
 }
-@media (prefers-reduced-motion:reduce){html.yh-anim .yh-rv{translate:none;animation:none!important}.yh-wig.yh-wiggle{animation:none}}
+@media (prefers-reduced-motion:reduce){html.yh-anim .yh-rv{visibility:visible;translate:none;animation:none!important}.yh-wig.yh-wiggle{animation:none}}
 </style>
 <script id="yh-motion-js">
 (function(){
@@ -250,17 +247,17 @@ html.yh-anim .yh-rv.yh-done{translate:none}
   var queue=[],timer=null;
   function flush(){
     queue.sort(function(a,b){var x=a.getBoundingClientRect(),y=b.getBoundingClientRect();return (Math.round(x.top/60)-Math.round(y.top/60))||(x.left-y.left);});
-    queue.forEach(function(el,i){el.style.setProperty('--yh-d',Math.min(i,6)*75+'ms');el.classList.add('yh-in');});
+    queue.forEach(function(el,i){var t=el.getBoundingClientRect().top;el.style.setProperty('--yh-y',Math.max(innerHeight-t+40,120)+'px');el.style.setProperty('--yh-d',Math.min(i,6)*60+'ms');el.classList.add('yh-in');});
     queue=[];timer=null;
   }
   var io=new IntersectionObserver(function(es){
     es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);if(queue.indexOf(e.target)<0)queue.push(e.target);}});
     if(queue.length)flush();
-  },{rootMargin:'0px',threshold:0});
+  },{rootMargin:'0px 0px -10% 0px',threshold:0});
   rv.forEach(function(el){
     if(!el.classList.contains('yh-rv'))return;
     io.observe(el);
-    el.addEventListener('animationend',function(e){if(e.animationName==='yhUp'||e.animationName==='yhUpBig'){el.classList.add('yh-done');el.classList.remove('yh-in');el.style.removeProperty('--yh-d');}});
+    el.addEventListener('animationend',function(e){if(e.animationName==='yhFly'){el.classList.add('yh-done');el.classList.remove('yh-in');el.style.removeProperty('--yh-d');el.style.removeProperty('--yh-y');}});
   });
   // 안전장치: 3초 뒤에도 화면 안에 있는데 출발 안 한 카드는 제자리로
   setTimeout(function(){rv.forEach(function(el){if(el.classList.contains('yh-rv')&&!el.classList.contains('yh-in')&&!el.classList.contains('yh-done')){var b=el.getBoundingClientRect();if(b.top<innerHeight&&b.bottom>0&&el.offsetParent){io.unobserve(el);el.classList.add('yh-done');}}});},3000);
