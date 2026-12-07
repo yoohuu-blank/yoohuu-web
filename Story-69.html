@@ -176,5 +176,71 @@ h1,h2,h3{font-family:'NoonnuBasicGothic','Pretendard',sans-serif;font-weight:700
 </footer>
 
 </div>
+<!-- yh-motion: 카드가 스크롤에 맞춰 아래에서 통통 올라오고, 링크 카드는 커서를 올리면 좌우로 한 번 흔들림 -->
+<style id="yh-motion-css">
+html.yh-anim .yh-rv{opacity:0;translate:0 56px}
+html.yh-anim .yh-rv.yh-in{animation:yhUp .78s cubic-bezier(.22,.9,.32,1) both;animation-delay:var(--yh-d,0ms)}
+@keyframes yhUp{0%{opacity:0;translate:0 56px}55%{opacity:1;translate:0 -9px}75%{translate:0 4px}90%{translate:0 -1px}100%{opacity:1;translate:0 0}}
+html.yh-anim .yh-rv.yh-done{opacity:1;translate:none;animation:none}
+@media (hover:hover) and (pointer:fine){
+ .yh-wig.yh-wiggle{animation:yhWig .5s ease-in-out}
+ @keyframes yhWig{0%{translate:0 0}20%{translate:-5px 0}45%{translate:5px 0}70%{translate:-2px 0}100%{translate:0 0}}
+}
+@media (prefers-reduced-motion:reduce){html.yh-anim .yh-rv{opacity:1;translate:none;animation:none!important}.yh-wig.yh-wiggle{animation:none}}
+</style>
+<script id="yh-motion-js">
+(function(){
+  if(!('IntersectionObserver' in window)||!CSS.supports||!CSS.supports('translate','0 1px'))return;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function isCard(el){
+    if(el.tagName==='IMG'||el.closest('header,nav,#yh-lb,#yh-mmenu,[data-photos]'))return false;
+    var cs=getComputedStyle(el);
+    if(cs.position==='absolute'||cs.position==='fixed'||cs.position==='sticky')return false;
+    var r=parseFloat(cs.borderTopLeftRadius)||0; if(r<14||r>44)return false;
+    var bordered=parseFloat(cs.borderTopWidth)>=1||cs.boxShadow!=='none'||cs.backgroundColor==='rgb(17, 17, 17)'||cs.backgroundColor==='rgb(255, 65, 0)';
+    if(!bordered)return false;
+    var w=el.offsetWidth,h=el.offsetHeight; return w>=150&&h>=100;
+  }
+  var all=[].slice.call(document.querySelectorAll('a,div,aside,article,section'));
+  var cards=[];
+  all.forEach(function(el){if(isCard(el))cards.push(el);});
+  cards=cards.filter(function(el){for(var p=el.parentElement;p;p=p.parentElement){if(cards.indexOf(p)>-1)return false;}return true;});
+  if(!cards.length)return;
+  // 링크 카드: 커서를 올리면 좌우로 한 번
+  cards.forEach(function(el){
+    if(el.tagName==='A'&&el.getAttribute('href')){
+      el.classList.add('yh-wig');
+      el.addEventListener('mouseenter',function(){if(el.classList.contains('yh-rv')&&!el.classList.contains('yh-done'))return;el.classList.remove('yh-wiggle');void el.offsetWidth;el.classList.add('yh-wiggle');});
+      el.addEventListener('animationend',function(e){if(e.animationName==='yhWig')el.classList.remove('yh-wiggle');});
+    }
+  });
+  if(reduce)return;
+  document.documentElement.classList.add('yh-anim');
+  var vh=window.innerHeight;
+  cards.forEach(function(el){
+    var b=el.getBoundingClientRect();
+    // 이미 지나간(화면 위쪽) 카드는 그대로 보여 줌
+    if(b.bottom<0)return;
+    el.classList.add('yh-rv');
+  });
+  var queue=[],timer=null;
+  function flush(){
+    queue.sort(function(a,b){var x=a.getBoundingClientRect(),y=b.getBoundingClientRect();return (Math.round(x.top/60)-Math.round(y.top/60))||(x.left-y.left);});
+    queue.forEach(function(el,i){el.style.setProperty('--yh-d',Math.min(i,6)*90+'ms');el.classList.add('yh-in');});
+    queue=[];timer=null;
+  }
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);if(queue.indexOf(e.target)<0)queue.push(e.target);var par=e.target.parentElement;if(par&&par.scrollWidth>par.clientWidth+4){[].forEach.call(par.children,function(c){if(c.classList.contains('yh-rv')&&!c.classList.contains('yh-in')&&!c.classList.contains('yh-done')&&queue.indexOf(c)<0){io.unobserve(c);queue.push(c);}});}}});
+    if(queue.length&&!timer)timer=setTimeout(flush,30);
+  },{rootMargin:'0px 0px -8% 0px',threshold:0.12});
+  cards.forEach(function(el){
+    if(!el.classList.contains('yh-rv'))return;
+    io.observe(el);
+    el.addEventListener('animationend',function(e){if(e.animationName==='yhUp'){el.classList.add('yh-done');el.classList.remove('yh-in');el.style.removeProperty('--yh-d');}});
+  });
+  // 안전장치: 3초 뒤에도 화면 안에 있는데 안 보이는 카드는 바로 보여 줌
+  setTimeout(function(){cards.forEach(function(el){if(el.classList.contains('yh-rv')&&!el.classList.contains('yh-in')&&!el.classList.contains('yh-done')){var b=el.getBoundingClientRect();if(b.top<innerHeight&&b.bottom>0&&el.offsetParent){io.unobserve(el);el.classList.add('yh-done');}}});},3000);
+})();
+</script>
 </body>
 </html>
