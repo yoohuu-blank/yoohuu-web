@@ -9,10 +9,11 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/f61f86d2a6cbd3c18e62fdd9d822043b.png">
 <script>(function(){var m=window.matchMedia('(max-width: 767px)').matches,mob=false;if(m!==mob&&!/[?&]view=/.test(location.search)){location.replace('M-ReportE.html'+location.hash);}})();</script>
+<link rel="preload" as="font" type="font/woff2" href="assets/183a34bba8d105322d47b6ca000266a2.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="assets/c30f1370baee7d5a25f8acfaedd791a7.woff2" crossorigin>
 <title>AI 빈집 분석 리포트 | 유휴</title>
 <style>
-@font-face{font-family:'Pretendard';src:url('assets/5a8b5619087f494f3dafdb1a95d56634.woff2') format('woff2');font-weight:45 920;font-style:normal;font-display:swap}
-@font-face{font-family:'NoonnuBasicGothic';src:url('assets/0f20d145d3558fab7d570ed3838dd9dc.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:'Pretendard';src:url('assets/183a34bba8d105322d47b6ca000266a2.woff2') format('woff2');font-weight:45 920;font-style:normal;font-display:swap}
+@font-face{font-family:'NoonnuBasicGothic';src:url('assets/c30f1370baee7d5a25f8acfaedd791a7.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
 body{margin:0;background:#F1EEE6}
 a{color:#111111}a:hover{color:#D63800}
 h1,h2,h3{font-family:'NoonnuBasicGothic','Pretendard',sans-serif;font-weight:700}
@@ -135,7 +136,7 @@ h1,h2,h3{font-family:'NoonnuBasicGothic','Pretendard',sans-serif;font-weight:700
 
 <!-- ===== CTA ===== -->
 <a href="Consult.html" style="position: relative; display: block; margin-top: 88px; height: 420px; border: 1px solid #C8C7C0; border-radius: 30px; overflow: hidden; color: #111111; text-decoration: none; box-shadow: 0 8px 22px rgba(80,60,30,0.14);">
-<img src="assets/ec6ab4558b0ad3359b74373d02bb4d76.webp" alt="유휴가 고친 동해묵호 집" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;">
+<img loading="lazy" decoding="async" src="assets/ec6ab4558b0ad3359b74373d02bb4d76.webp" alt="유휴가 고친 동해묵호 집" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;">
 <div style="position: absolute; left: 44px; top: 50%; transform: translateY(-50%); width: 480px; aspect-ratio: 5 / 3; background: #FF4100; clip-path: polygon(0% 33.3%, 35% 0%, 65% 16.7%, 90% 0%, 100% 66.7%, 70% 100%, 35% 83.3%, 10% 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; color: #FFFFFF;">
 <h2 style="margin: 0; font-size: 38px; line-height: 1.22; letter-spacing: -0.02em;">이 집, 유휴가<br>직접 보러 갈게요</h2>
 <span style="height: 40px; padding: 0 16px; display: inline-flex; align-items: center; border-radius: 999px; background: #111111; color: #FFFFFF; font-size: 14px; font-weight: 800; box-shadow: 0 4px 10px rgba(80,60,30,0.16);">빈집 상담 신청하기 →</span>
@@ -149,7 +150,7 @@ h1,h2,h3{font-family:'NoonnuBasicGothic','Pretendard',sans-serif;font-weight:700
 <!-- ===== Mint strip ===== -->
 <div style="position: relative; background: #E3F3EC;">
 <div aria-hidden="true" style="position: absolute; right: 72px; top: -50px; width: 92px; height: 92px; border-radius: 999px; background: #FFFFFF; border: 1px solid #C8C7C0; display: flex; align-items: center; justify-content: center; transform: rotate(-10deg);">
-<img src="assets/f61f86d2a6cbd3c18e62fdd9d822043b.png" alt="" style="width: 66px; height: auto; display: block;">
+<img loading="lazy" decoding="async" src="assets/f61f86d2a6cbd3c18e62fdd9d822043b.png" alt="" style="width: 66px; height: auto; display: block;">
 </div>
 <a href="Consult.html" style="height: 54px; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 15px; font-weight: 800; text-decoration: none;">빈집 상담 070-7678-4623 · 유휴하우스 입주 문의 <span aria-hidden="true">→</span></a>
 </div>
@@ -225,8 +226,8 @@ html.yh-anim .yh-rv.yh-done{opacity:1;translate:none}
   var vh=window.innerHeight;
   cards.forEach(function(el){
     var b=el.getBoundingClientRect();
-    // 이미 지나간(화면 위쪽) 카드는 그대로 보여 줌
-    if(b.bottom<0)return;
+    // 처음 열었을 때 이미 화면 안(또는 위쪽)에 있는 카드는 그대로 보여 줌(열 때 번쩍임 방지)
+    if(b.top<vh)return;
     el.classList.add('yh-rv');
   });
   var queue=[],timer=null;
