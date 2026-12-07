@@ -1,9 +1,12 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>주소가 바뀌었어요 | 유휴</title><meta http-equiv="refresh" content="3; url=/"><style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#F1EEE6;font-family:system-ui,sans-serif;color:#111;text-align:center}a{color:#D63800;font-weight:800}</style><meta name="color-scheme" content="only light"><style>:root{color-scheme:only light}</style>
-</head><body><div><h1 style="font-size:24px">주소가 바뀌었어요</h1><p>3초 뒤 유휴 첫 화면으로 이동해요. <a href="/">바로 가기</a></p></div><!-- yh-motion: 작은·중간 카드가 스크롤에 맞춰 아래에서 부드럽게 올라오고, 링크 카드는 커서를 올리면 살짝 흔들흔들(큰 카드는 움직임 없음) -->
+</head><body><div><h1 style="font-size:24px">주소가 바뀌었어요</h1><p>3초 뒤 유휴 첫 화면으로 이동해요. <a href="/">바로 가기</a></p></div><!-- yh-motion: 작은·중간 카드가 스크롤에 맞춰 아래에서 부드럽게 올라오고, 링크 카드는 커서를 올리면 살짝 흔들흔들(큰 카드는 덜 올라오고 흔들림 없음) -->
 <style id="yh-motion-css">
 html.yh-anim .yh-rv{opacity:0;translate:0 36px}
 html.yh-anim .yh-rv.yh-in{animation:yhUp .45s cubic-bezier(.22,.8,.3,1) both;animation-delay:var(--yh-d,0ms)}
 @keyframes yhUp{0%{opacity:0;translate:0 36px}100%{opacity:1;translate:0 0}}
+html.yh-anim .yh-rv[data-yh-big]{translate:0 24px}
+html.yh-anim .yh-rv[data-yh-big].yh-in{animation-name:yhUpBig}
+@keyframes yhUpBig{0%{opacity:0;translate:0 24px}100%{opacity:1;translate:0 0}}
 html.yh-anim .yh-rv.yh-done{opacity:1;translate:none}
 @media (hover:hover) and (pointer:fine){
  .yh-wig.yh-wiggle{animation:yhWig .7s ease-in-out}
@@ -22,7 +25,7 @@ html.yh-anim .yh-rv.yh-done{opacity:1;translate:none}
     var r=parseFloat(cs.borderTopLeftRadius)||0; if(r<14||r>44)return false;
     var bordered=parseFloat(cs.borderTopWidth)>=1||cs.boxShadow!=='none'||cs.backgroundColor==='rgb(17, 17, 17)'||cs.backgroundColor==='rgb(255, 65, 0)';
     if(!bordered)return false;
-    var w=el.offsetWidth,h=el.offsetHeight; if(w<150||h<100)return false; var desk=innerWidth>=768; if(h>innerHeight*(desk?0.6:0.5))return false; if(desk&&w>560)return false; return true;
+    var w=el.offsetWidth,h=el.offsetHeight; if(w<150||h<100)return false; var desk=innerWidth>=768; if(h>innerHeight*(desk?0.6:0.5)||(desk&&w>560))el.setAttribute('data-yh-big',''); return true;
   }
   var all=[].slice.call(document.querySelectorAll('a,div,aside,article,section'));
   var cards=[];
@@ -31,7 +34,7 @@ html.yh-anim .yh-rv.yh-done{opacity:1;translate:none}
   if(!cards.length)return;
   // 링크 카드: 커서를 올리면 좌우로 한 번
   cards.forEach(function(el){
-    if(el.tagName==='A'&&el.getAttribute('href')){
+    if(el.tagName==='A'&&el.getAttribute('href')&&!el.hasAttribute('data-yh-big')){
       el.classList.add('yh-wig');
       el.addEventListener('mouseenter',function(){if(el.classList.contains('yh-rv')&&!el.classList.contains('yh-done'))return;el.classList.remove('yh-wiggle');void el.offsetWidth;el.classList.add('yh-wiggle');});
       el.addEventListener('animationend',function(e){if(e.animationName==='yhWig')el.classList.remove('yh-wiggle');});
@@ -59,7 +62,7 @@ html.yh-anim .yh-rv.yh-done{opacity:1;translate:none}
   cards.forEach(function(el){
     if(!el.classList.contains('yh-rv'))return;
     io.observe(el);
-    el.addEventListener('animationend',function(e){if(e.animationName==='yhUp'){el.classList.add('yh-done');el.classList.remove('yh-in');el.style.removeProperty('--yh-d');}});
+    el.addEventListener('animationend',function(e){if(e.animationName==='yhUp'||e.animationName==='yhUpBig'){el.classList.add('yh-done');el.classList.remove('yh-in');el.style.removeProperty('--yh-d');}});
   });
   // 안전장치: 3초 뒤에도 화면 안에 있는데 안 보이는 카드는 바로 보여 줌
   setTimeout(function(){cards.forEach(function(el){if(el.classList.contains('yh-rv')&&!el.classList.contains('yh-in')&&!el.classList.contains('yh-done')){var b=el.getBoundingClientRect();if(b.top<innerHeight&&b.bottom>0&&el.offsetParent){io.unobserve(el);el.classList.add('yh-done');}}});},3000);
