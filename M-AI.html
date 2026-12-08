@@ -38,12 +38,26 @@ h1,h2,h3{font-family:'NoonnuBasicGothic','Pretendard',sans-serif;font-weight:700
 </div>
 </header>
 
+
+<!-- ===== AI 분석 화면 (ai.yoohuu.kr 화면을 이 페이지 안에 보여줌. ?address= 또는 ?report= 일 때만) ===== -->
+<section id="yh-ai-app" hidden style="padding-top: 24px;">
+<div id="yh-ai-head" style="max-width: 880px; margin: 0 auto 20px; padding: 0 12px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px;">
+<span style="display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 14px; background: #FFFFFF; border: 1px solid #C8C7C0; border-radius: 999px; font-size: 13px; font-weight: 800; box-shadow: 0 4px 10px rgba(80,60,30,0.16);"><span style="width: 8px; height: 8px; border-radius: 999px; background: #FF4100;"></span>유휴 AI 빈집 분석 · 무료</span>
+<h1 style="margin: 0; font-size: 30px; font-weight: 900; line-height: 1.25; letter-spacing: -0.02em;">AI 빈집 분석</h1>
+<p style="margin: 0; font-size: 15px; font-weight: 600; line-height: 1.7; color: #3D3D3D;">주소를 고르고 사진을 올리면, 이 화면에서 바로 리포트를 받아볼 수 있어요.</p>
+</div>
+<div id="yh-ai-frame-wrap" style="padding: 0 12px;">
+<iframe id="yh-ai-frame" title="유휴 AI 빈집 분석" allow="clipboard-write; web-share" style="display: block; width: 100%; height: 900px; border: 0; background: transparent;"></iframe>
+</div>
+<p style="margin: 24px 0 0; text-align: center;"><a href="M-AI.html" style="font-size: 14px; font-weight: 800; color: #111111; text-underline-offset: 4px;">← 다른 주소로 새로 분석하기</a></p>
+</section>
+
 <!-- ===== Intro ===== -->
-<section style="padding: 32px 16px 0; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px;">
+<section data-ai-intro style="padding: 32px 16px 0; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px;">
 <span style="display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; background: #FFFFFF; border: 1px solid #C8C7C0; border-radius: 999px; font-size: 12px; font-weight: 800; box-shadow: 0 4px 10px rgba(80,60,30,0.16);"><span style="width: 7px; height: 7px; border-radius: 999px; background: #FF4100;"></span>유휴 AI 빈집 분석 · 무료</span>
 <h1 style="margin: 0; font-size: 34px; font-weight: 900; line-height: 1.25; letter-spacing: -0.02em;">우리 집 빈집,<br><span style="color: #FF4100;">AI로 먼저 살펴보세요</span></h1>
 <p style="margin: 0; font-size: 16px; font-weight: 600; line-height: 1.65; color: #3D3D3D;">주소와 사진만 넣으면 노후도, 리모델링 견적,<br>단기임대 수익성까지 리포트로 정리해 드려요.</p>
-<form action="https://ai.yoohuu.kr/" method="get" style="width: 100%; margin-top: 8px; height: 64px; display: flex; align-items: stretch; background: #FFFFFF; border: 4px solid #FF4100; border-radius: 18px; box-shadow: 0 12px 30px rgba(80,60,30,0.20); overflow: hidden; box-sizing: border-box;">
+<form action="M-AI.html" method="get" style="width: 100%; margin-top: 8px; height: 64px; display: flex; align-items: stretch; background: #FFFFFF; border: 4px solid #FF4100; border-radius: 18px; box-shadow: 0 12px 30px rgba(80,60,30,0.20); overflow: hidden; box-sizing: border-box;">
 <label for="mai-addr" style="display: flex; align-items: center; padding-left: 12px; color: #D63800;">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="빈집 주소"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"></path><circle cx="12" cy="10" r="2.4"></circle></svg>
 </label>
@@ -56,7 +70,7 @@ h1,h2,h3{font-family:'NoonnuBasicGothic','Pretendard',sans-serif;font-weight:700
 <a href="M-ReportE.html" style="font-size: 14px; font-weight: 800; text-underline-offset: 4px;">분석 결과 예시 보기 →</a>
 </section>
 
-<main style="padding: 0 12px;">
+<main data-ai-intro style="padding: 0 12px;">
 <section style="padding-top: 64px;">
 <span style="font-size: 13px; font-weight: 800; color: #D63800;">리포트에 담기는 것</span>
 <h2 style="margin: 6px 0 28px; font-size: 26px; line-height: 1.3; letter-spacing: -0.02em;">사진과 공공데이터로<br>세 가지를 알려드려요</h2>
@@ -290,6 +304,39 @@ html.yh-anim .yh-rv.yh-done{visibility:visible;translate:none}
   });
   // 안전장치: 3초 뒤에도 화면 안에 있는데 출발 안 한 카드는 제자리로
   setTimeout(function(){rv.forEach(function(el){if(el.classList.contains('yh-rv')&&!el.classList.contains('yh-in')&&!el.classList.contains('yh-done')){var b=el.getBoundingClientRect();if(b.top<innerHeight&&b.bottom>0&&el.offsetParent){io.unobserve(el);el.classList.add('yh-done');}}});},3000);
+})();
+</script>
+<script>
+/* AI 분석 화면 연결 (ai.yoohuu.kr 와 메시지를 주고받음, 2026-12-08) */
+(function(){
+  var AI='https://ai.yoohuu.kr';
+  var q=new URLSearchParams(location.search);
+  var report=q.get('report'), address=q.get('address');
+  if(!report && address===null) return;
+  var app=document.getElementById('yh-ai-app'), head=document.getElementById('yh-ai-head');
+  var wrap=document.getElementById('yh-ai-frame-wrap'), frame=document.getElementById('yh-ai-frame');
+  if(!app||!frame) return;
+  [].forEach.call(document.querySelectorAll('[data-ai-intro]'),function(el){el.hidden=true;el.style.display='none';});
+  app.hidden=false;
+  function showReport(){ head.style.display='none'; wrap.style.padding='0'; }
+  if(report){ showReport(); frame.src=AI+'/analysises/'+encodeURIComponent(report); document.title='AI 빈집 분석 리포트 | 유휴'; }
+  else { frame.src=AI+'/embed?address='+encodeURIComponent(address); }
+  window.addEventListener('message',function(e){
+    if(e.origin!==AI) return;
+    var d=e.data||{};
+    if(d.source!=='yoohuu-ai') return;
+    if(d.type==='height' && d.height>0){ frame.style.height=Math.max(360,Math.ceil(d.height))+'px'; }
+    if(d.type==='report' && d.analysisId){
+      history.replaceState(null,'',location.pathname+'?report='+encodeURIComponent(d.analysisId));
+      document.title='AI 빈집 분석 리포트 | 유휴';
+      showReport();
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+    if(d.type==='scroll-top'){
+      var y=app.getBoundingClientRect().top+window.pageYOffset-90;
+      window.scrollTo({top:Math.max(0,y),behavior:'smooth'});
+    }
+  });
 })();
 </script>
 </body>
