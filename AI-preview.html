@@ -61,20 +61,63 @@ h1,h2,h3{font-family:'NoonnuBasicGothic','Pretendard',sans-serif;font-weight:700
 <p style="margin: 24px 0 0; text-align: center;"><a href="AI.html" style="font-size: 14px; font-weight: 800; color: #111111; text-underline-offset: 4px;">← 다른 주소로 새로 분석하기</a></p>
 </section>
 
-<!-- ===== Intro (미리보기: 사진 배경 + 유휴 로고 모양) ===== -->
-<section data-ai-intro style="max-width: 1280px; margin: 28px auto 0; padding: 0 clamp(16px, 3vw, 32px);">
-<div style="position: relative; border-radius: 32px; overflow: hidden; padding: clamp(40px, 5vw, 72px) clamp(12px, 3vw, 40px); display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 22px rgba(80,60,30,0.14);">
-<img src="assets/3a13bbe6641769a1e385b3f8b56ee19b.webp" alt="유휴하우스 남해상주" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;">
-<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(rgba(17,17,17,0.42), rgba(17,17,17,0.55));"></div>
-<div style="position: relative; width: min(1100px, 100%); aspect-ratio: 5 / 3; background: #FF4100; clip-path: polygon(0% 33.3%, 35% 0%, 65% 16.7%, 90% 0%, 100% 66.7%, 70% 100%, 35% 83.3%, 10% 100%); display: flex; align-items: center; justify-content: center;">
-<div style="width: 68%; margin-top: 2%; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px;">
+<!-- ===== Intro (시안 미리보기: ?style=orange | white | plain) ===== -->
+<section data-ai-intro data-aih="orange" style="max-width: 1280px; margin: 28px auto 0; padding: 0 clamp(12px, 3vw, 32px);">
+<style>
+/* AI 페이지 첫 화면 시안: ?style=orange | white | plain */
+.aih { position: relative; border-radius: 32px; overflow: hidden; padding: clamp(40px, 5vw, 72px) clamp(12px, 3vw, 40px); display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 22px rgba(80,60,30,0.14); }
+.aih-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.aih-shade { position: absolute; inset: 0; background: linear-gradient(rgba(17,17,17,0.42), rgba(17,17,17,0.55)); }
+.aih-shape { position: relative; width: min(1100px, 100%); aspect-ratio: 5 / 3; clip-path: polygon(0% 33.3%, 35% 0%, 65% 16.7%, 90% 0%, 100% 66.7%, 70% 100%, 35% 83.3%, 10% 100%); display: flex; align-items: center; justify-content: center; }
+.aih-in { width: 68%; margin-top: 2%; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.aih-form { border: 4px solid #FFFFFF !important; box-shadow: 0 14px 34px rgba(30,10,0,0.35) !important; }
+/* ① 주황 로고 */
+[data-aih="orange"] .aih-shape { background: #FF4100; }
+[data-aih="orange"] .aih-h1, [data-aih="orange"] .aih-lead, [data-aih="orange"] .aih-note, [data-aih="orange"] .aih-link { color: #FFFFFF; }
+[data-aih="orange"] .aih-accent, [data-aih="orange"] .aih-note strong { color: #111111; }
+/* ② 흰 로고 */
+[data-aih="white"] .aih-shape { background: #FFFFFF; }
+[data-aih="white"] .aih-h1, [data-aih="white"] .aih-link { color: #111111; }
+[data-aih="white"] .aih-accent, [data-aih="white"] .aih-note strong { color: #FF4100; }
+[data-aih="white"] .aih-lead, [data-aih="white"] .aih-note { color: #3D3D3D; }
+[data-aih="white"] .aih-form { border-color: #FF4100 !important; box-shadow: 0 12px 30px rgba(80,60,30,0.20) !important; }
+/* ③ 로고 없이 사진 + 흰 글자 */
+[data-aih="plain"] .aih { min-height: 600px; }
+[data-aih="plain"] .aih-shade { background: linear-gradient(rgba(17,17,17,0.50), rgba(17,17,17,0.66)); }
+[data-aih="plain"] .aih-shape { aspect-ratio: auto; clip-path: none; background: transparent; }
+[data-aih="plain"] .aih-in { width: min(760px, 100%); margin-top: 0; }
+[data-aih="plain"] .aih-h1, [data-aih="plain"] .aih-lead, [data-aih="plain"] .aih-note, [data-aih="plain"] .aih-link { color: #FFFFFF; text-shadow: 0 2px 12px rgba(0,0,0,0.35); }
+[data-aih="plain"] .aih-accent, [data-aih="plain"] .aih-note strong { color: #FF6A2B; }
+/* 휴대폰: 로고 모양 대신 둥근 카드 */
+@media (max-width: 767px) {
+  .aih { border-radius: 24px; padding: 28px 12px; }
+  .aih-shape { aspect-ratio: auto; clip-path: none; border-radius: 24px; padding: 30px 16px; }
+  [data-aih="plain"] .aih { min-height: 0; padding: 48px 14px; }
+  [data-aih="plain"] .aih-shape { padding: 0; }
+  .aih-in { width: 100%; margin-top: 0; gap: 12px; }
+  .aih-h1 { font-size: 30px !important; }
+  .aih-lead { font-size: 15px !important; }
+  .aih-lead br { display: none; }
+  .aih-form { height: 60px !important; border-radius: 18px !important; }
+  .aih-form label { padding-left: 12px !important; }
+  .aih-form input { font-size: 16px !important; padding: 0 8px !important; }
+  .aih-form button[aria-label^="사진"] { font-size: 0 !important; padding: 0 10px !important; gap: 0 !important; }
+  .aih-form button[type="submit"]:last-of-type { font-size: 15px !important; padding: 0 12px !important; margin: 5px !important; }
+  .aih-note { font-size: 13px !important; }
+}
+</style>
+<div class="aih">
+<img class="aih-photo" src="assets/3a13bbe6641769a1e385b3f8b56ee19b.webp" alt="유휴하우스 남해상주">
+<div class="aih-shade" aria-hidden="true"></div>
+<div class="aih-shape">
+<div class="aih-in">
 <span style="display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 14px; background: #FFFFFF; border: 1px solid #C8C7C0; border-radius: 999px; font-size: 13px; font-weight: 800; box-shadow: 0 4px 10px rgba(80,60,30,0.16);"><span style="width: 8px; height: 8px; border-radius: 999px; background: #FF4100;"></span>유휴 AI 빈집 분석 · 무료</span>
-<h1 style="margin: 0; color: #FFFFFF; font-size: clamp(36px, 3.8vw, 54px); font-weight: 900; line-height: 1.2; letter-spacing: -0.02em;">우리 집 빈집,<br><span style="color: #111111;">AI로 먼저 살펴보세요</span></h1>
-<p style="margin: 0; max-width: 640px; font-size: 18px; font-weight: 600; line-height: 1.7; color: #FFFFFF;">주소와 사진만 넣으면 건물 노후도, 리모델링 견적, 단기임대 수익성까지<br>한 장의 리포트로 정리해 드려요. 리포트로 바로 유휴와 상담할 수도 있어요.</p>
+<h1 class="aih-h1" style="margin: 0; font-size: clamp(36px, 3.8vw, 54px); font-weight: 900; line-height: 1.2; letter-spacing: -0.02em;">우리 집 빈집,<br><span class="aih-accent">AI로 먼저 살펴보세요</span></h1>
+<p style="margin: 0; max-width: 640px; font-size: 18px; font-weight: 600; line-height: 1.7;" class="aih-lead">주소와 사진만 넣으면 건물 노후도, 리모델링 견적, 단기임대 수익성까지<br>한 장의 리포트로 정리해 드려요. 리포트로 바로 유휴와 상담할 수도 있어요.</p>
 
 <!-- search -->
 <div style="width: min(720px, 100%); margin-top: 10px; display: flex; flex-direction: column; align-items: center; gap: 16px;">
-<form action="AI.html" method="get" style="width: 100%; height: 76px; display: flex; align-items: stretch; background: #FFFFFF; border: 4px solid #FFFFFF; border-radius: 22px; box-shadow: 0 14px 34px rgba(60,20,0,0.35); overflow: hidden; box-sizing: border-box;">
+<form action="AI.html" method="get" class="aih-form" style="width: 100%; height: 76px; display: flex; align-items: stretch; background: #FFFFFF; border-radius: 22px; overflow: hidden; box-sizing: border-box;">
 <label for="ai-addr" style="display: flex; align-items: center; padding-left: 24px; color: #D63800;">
 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="빈집 주소"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"></path><circle cx="12" cy="10" r="2.4"></circle></svg>
 </label>
@@ -84,12 +127,13 @@ h1,h2,h3{font-family:'NoonnuBasicGothic','Pretendard',sans-serif;font-weight:700
 </button>
 <button type="submit" style="flex: 0 0 auto; margin: 6px; padding: 0 26px; border-radius: 14px; background: #FF4100; color: #FFFFFF; font-family: 'Pretendard', sans-serif; font-size: 19px; font-weight: 800; display: flex; align-items: center; border: 0; cursor: pointer;">AI 분석하기</button>
 </form>
-<p style="margin: 0; font-size: 15px; font-weight: 700; color: #FFFFFF;">주소를 넣고 사진을 올리면 <strong style="color: #111111;">2~5분 정도</strong> 뒤에 리포트가 나와요.</p>
-<a href="ReportE.html" style="font-size: 14px; font-weight: 800; color: #FFFFFF; text-underline-offset: 4px;">분석 결과 예시 보기 →</a>
+<p class="aih-note" style="margin: 0; font-size: 15px; font-weight: 700;">주소를 넣고 사진을 올리면 <strong>2~5분 정도</strong> 뒤에 리포트가 나와요.</p>
+<a class="aih-link" href="ReportE.html" style="font-size: 14px; font-weight: 800; text-underline-offset: 4px;">분석 결과 예시 보기 →</a>
 </div>
 </div>
 </div>
 </div>
+<script>(function(){var v=new URLSearchParams(location.search).get('style'); if(v==='white'||v==='plain'||v==='orange'){document.currentScript.parentNode.setAttribute('data-aih',v);}})();</script>
 </section>
 
 <main data-ai-intro style="max-width: 1280px; margin: 0 auto; padding: 0 clamp(16px, 3vw, 32px);">
