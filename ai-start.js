@@ -2,7 +2,7 @@
   AI 빈집 분석 – 홈페이지 입력창에서 바로 시작 (2026-12-08)
 
   - 입력창의 사진 버튼을 누르면 그 자리에서 사진을 고른다 (버튼에 장 수 표시)
-  - 'AI 분석하기'를 누르면 고른 사진을 이 브라우저 안(IndexedDB)에 잠깐 담아 두고
+  - '분석하기'를 누르면 고른 사진을 이 브라우저 안(IndexedDB)에 잠깐 담아 두고
     AI.html?address=...&start=1 (모바일 M-AI.html) 로 이동한다
   - AI 페이지가 사진을 꺼내 분석 화면(ai.yoohuu.kr/embed?auto=1)에 넘기면
     주소 확인·사진 고르기 없이 바로 분석이 시작된다
@@ -98,7 +98,7 @@
       event.preventDefault();
       var address = input.value.replace(/\s+/g, ' ').trim();
       if (address.length < 2) {
-        input.placeholder = '분석할 빈집 주소를 먼저 입력해 주세요';
+        input.placeholder = '주소를 먼저 입력해 주세요';
         input.focus();
         return;
       }

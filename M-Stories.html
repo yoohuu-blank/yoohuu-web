@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
+<style>a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important;font:inherit!important}</style>
 <meta name="description" content="지방의 빈집을 고쳐 다시 사는 집으로. 유휴하우스에서 한 달부터 살아 보고, 빈집은 유휴에 맡겨 보세요.">
 <meta property="og:title" content="유휴 | 전국 빈집의 모든 것">
 <meta property="og:description" content="지방의 빈집을 고쳐 다시 사는 집으로. 유휴하우스에서 한 달부터 살아 보세요.">
@@ -447,18 +449,18 @@ h1,h2,h3{font-family:'NoonnuBasicGothic','Pretendard',sans-serif;font-weight:700
         nav.style.width=g.bw+'px'; nav.style.height=g.bh+'px'; nav.style.borderRadius=(g.bh/2)+'px';
         list.style.opacity='0'; list.style.transform='translateY(-6px)';
         void nav.offsetWidth;
-        nav.style.transition='width .3s '+SPRING+', height .34s '+SPRING+', border-radius .26s ease';
-        list.style.transition='opacity .16s ease .07s, transform .3s '+SPRING+' .07s';
+        nav.style.transition='width .21s '+SPRING+', height .24s '+SPRING+', border-radius .19s ease';
+        list.style.transition='opacity .11s ease .05s, transform .21s '+SPRING+' .05s';
         nav.style.width=W+'px'; nav.style.height=fullH+'px'; nav.style.borderRadius='26px';
         list.style.opacity='1'; list.style.transform='none';
       }
     } else {
       if(reduce){ nav.hidden=true; }
       else {
-        list.style.transition='opacity .08s ease'; list.style.opacity='0';
-        nav.style.transition='width .16s cubic-bezier(.4,0,.7,.2), height .16s cubic-bezier(.4,0,.7,.2), border-radius .16s ease';
+        list.style.transition='opacity .06s ease'; list.style.opacity='0';
+        nav.style.transition='width .11s cubic-bezier(.4,0,.7,.2), height .11s cubic-bezier(.4,0,.7,.2), border-radius .11s ease';
         nav.style.width=g.bw+'px'; nav.style.height=g.bh+'px'; nav.style.borderRadius=(g.bh/2)+'px';
-        nav._t=setTimeout(function(){ nav.hidden=true; }, 170);
+        nav._t=setTimeout(function(){ nav.hidden=true; }, 120);
       }
     }
     nav._open=o; btnOn(o); btn.setAttribute('aria-expanded',o?'true':'false');
