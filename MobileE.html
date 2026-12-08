@@ -41,7 +41,7 @@ h1,h2,h3{font-family:'NoonnuBasicGothic','Pretendard',sans-serif;font-weight:700
 <!-- ===== Hero ===== -->
 <section style="padding: 12px 12px 0;">
 <div style="background: #FF4100; border-radius: 26px; padding: 26px 22px 30px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 8px 22px rgba(80,60,30,0.14); color: #FFFFFF;">
-<span style="align-self: flex-start; height: 30px; padding: 0 12px; display: inline-flex; align-items: center; gap: 7px; background: #FFFFFF; border-radius: 999px; font-size: 13px; font-weight: 800; height: 28px; font-size: 12px; box-shadow: 0 4px 10px rgba(80,60,30,0.16); color: #111111;"><span style="width: 7px; height: 7px; border-radius: 999px; background: #FF4100; color: #FFFFFF;"></span>유휴 AI 빈집 분석 · 추후 서비스 예정</span>
+<span style="align-self: flex-start; height: 30px; padding: 0 12px; display: inline-flex; align-items: center; gap: 7px; background: #FFFFFF; border-radius: 999px; font-size: 13px; font-weight: 800; height: 28px; font-size: 12px; box-shadow: 0 4px 10px rgba(80,60,30,0.16); color: #111111;"><span style="width: 7px; height: 7px; border-radius: 999px; background: #FF4100; color: #FFFFFF;"></span>유휴 AI 빈집 분석 · 무료</span>
 <h1 style="margin: 0; color: #FFFFFF; font-size: 36px; line-height: 1.2; letter-spacing: -0.02em;">우리 집 빈집,<br>얼마짜리일까?</h1>
 <p style="margin: 0; font-size: 15px; font-weight: 700;">주소와 사진만 넣으면 노후도, 리모델링 견적, 단기임대 수익성까지 알려드리는 서비스를 준비하고 있어요.</p>
 </div>
@@ -55,16 +55,17 @@ h1,h2,h3{font-family:'NoonnuBasicGothic','Pretendard',sans-serif;font-weight:700
 </div>
 </div>
 <div style="position: relative; z-index: 2; margin: -36px 4px 0; display: flex; flex-direction: column; align-items: center; gap: 12px;">
-<form style="width: 100%; height: 64px; display: flex; align-items: stretch; background: #FFFFFF; border: 4px solid #FF4100; border-radius: 18px; box-shadow: 0 12px 30px rgba(80,60,30,0.20); overflow: hidden; box-sizing: border-box;">
+<form action="https://ai.yoohuu.kr/" method="get" style="width: 100%; height: 64px; display: flex; align-items: stretch; background: #FFFFFF; border: 4px solid #FF4100; border-radius: 18px; box-shadow: 0 12px 30px rgba(80,60,30,0.20); overflow: hidden; box-sizing: border-box;">
 <label for="mo-addr" style="display: flex; align-items: center; padding-left: 12px; color: #D63800;">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="빈집 주소"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"></path><circle cx="12" cy="10" r="2.4"></circle></svg>
 </label>
-<input id="mo-addr" type="text" placeholder="추후 서비스 예정" disabled aria-disabled="true" title="AI 빈집 분석은 추후 서비스 예정입니다" style="flex: 1 1 auto; min-width: 0; padding: 0 8px; border: 0; outline: none; background: transparent; font-family: inherit; font-size: 16px; font-weight: 600; color: #111111;">
-<button type="button" aria-label="사진 첨부 (추후 서비스 예정)" disabled title="추후 서비스 예정" style="cursor: not-allowed; flex: 0 0 44px; border: 0; border-left: 1px solid #E8E7E2; background: #FFFFFF; color: #3D3D3D; display: flex; align-items: center; justify-content: center;">
+<input id="mo-addr" name="address" type="text" placeholder="빈집 주소 입력" autocomplete="street-address" enterkeyhint="go" style="flex: 1 1 auto; min-width: 0; padding: 0 8px; border: 0; outline: none; background: transparent; font-family: inherit; font-size: 16px; font-weight: 600; color: #111111;">
+<button type="submit" aria-label="사진 첨부 (다음 화면에서 사진을 올려요)" title="사진은 다음 화면에서 올려요" style="cursor: pointer; flex: 0 0 44px; border: 0; border-left: 1px solid #E8E7E2; background: #FFFFFF; color: #3D3D3D; display: flex; align-items: center; justify-content: center;">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="3"></rect><circle cx="9" cy="11" r="1.8"></circle><path d="m21 17-5-5-8 8"></path></svg>
 </button>
-<a href="M-ReportE.html" style="flex: 0 0 auto; margin: 5px; padding: 0 14px; border-radius: 12px; background: #FF4100; color: #FFFFFF; font-size: 16px; font-weight: 800; display: flex; align-items: center; text-decoration: none;">샘플 보기</a>
+<button type="submit" style="flex: 0 0 auto; margin: 5px; padding: 0 14px; border-radius: 12px; background: #FF4100; color: #FFFFFF; font-size: 16px; font-weight: 800; display: flex; align-items: center; border: 0; cursor: pointer; font-family: inherit;">분석하기</button>
 </form>
+<a href="M-ReportE.html" style="position: relative; font-size: 14px; font-weight: 800; color: #111111; text-underline-offset: 4px;">분석 샘플 먼저 보기 →</a>
 <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 6px;">
 <span style="height: 28px; padding: 0 10px; display: inline-flex; align-items: center; gap: 4px; background: #FFFFFF; border-radius: 999px; font-size: 12px; font-weight: 700; box-shadow: 0 4px 10px rgba(80,60,30,0.16);"><span style="font-weight: 900; color: #D63800;">01</span>노후도</span>
 <span style="height: 28px; padding: 0 10px; display: inline-flex; align-items: center; gap: 4px; background: #FFFFFF; border-radius: 999px; font-size: 12px; font-weight: 700; box-shadow: 0 4px 10px rgba(80,60,30,0.16);"><span style="font-weight: 900; color: #D63800;">02</span>리모델링 견적</span>
@@ -192,7 +193,7 @@ h1,h2,h3{font-family:'NoonnuBasicGothic','Pretendard',sans-serif;font-weight:700
 <li style="position: relative; padding: 28px 18px 18px; background: #FF4100; border: 1px solid #C8C7C0; border-radius: 20px; display: flex; flex-direction: column; gap: 4px; box-shadow: 0 8px 22px rgba(80,60,30,0.14); color: #FFFFFF;">
 <span style="position: absolute; left: 18px; top: -17px; flex: 0 0 auto; align-self: flex-start; height: 30px; padding: 0 13px; display: inline-flex; align-items: center; background: #FFFFFF; border: 1px solid #C8C7C0; border-radius: 999px; font-size: 13px; font-weight: 900; color: #111111; letter-spacing: 0.01em; box-shadow: 0 4px 10px rgba(80,60,30,0.16);">01</span>
 <span style="font-size: 18px; font-weight: 800;">AI 빈집 분석</span>
-<span style="font-size: 14px; line-height: 1.6;">주소와 사진으로 노후도·견적·수익성을 먼저 봐요. (추후 서비스 예정)</span>
+<span style="font-size: 14px; line-height: 1.6;">주소와 사진으로 노후도·견적·수익성을 먼저 봐요.</span>
 </li>
 <li style="position: relative; padding: 28px 18px 18px; background: #FFFFFF; border: 1px solid #C8C7C0; border-radius: 20px; display: flex; flex-direction: column; gap: 4px; box-shadow: 0 8px 22px rgba(80,60,30,0.14);">
 <span style="position: absolute; left: 18px; top: -17px; flex: 0 0 auto; align-self: flex-start; height: 30px; padding: 0 13px; display: inline-flex; align-items: center; background: #FFFFFF; border: 1px solid #C8C7C0; border-radius: 999px; font-size: 13px; font-weight: 900; color: #111111; letter-spacing: 0.01em; box-shadow: 0 4px 10px rgba(80,60,30,0.16);">02</span>
@@ -260,17 +261,18 @@ h1,h2,h3{font-family:'NoonnuBasicGothic','Pretendard',sans-serif;font-weight:700
 <div style="position: relative; background: #FFFFFF; border: 1px solid #C8C7C0; border-radius: 26px; padding: 44px 16px 44px; display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; overflow: hidden; box-shadow: 0 8px 22px rgba(80,60,30,0.14);">
 <div aria-hidden="true" style="position: absolute; left: -36px; bottom: -28px; width: 130px; aspect-ratio: 5 / 3; background: #FF4100; clip-path: polygon(0% 33.3%, 35% 0%, 65% 16.7%, 90% 0%, 100% 66.7%, 70% 100%, 35% 83.3%, 10% 100%); transform: rotate(-12deg); color: #FFFFFF;"></div>
 <div aria-hidden="true" style="position: absolute; right: -26px; top: -22px; width: 100px; aspect-ratio: 5 / 3; background: #111111; clip-path: polygon(0% 33.3%, 35% 0%, 65% 16.7%, 90% 0%, 100% 66.7%, 70% 100%, 35% 83.3%, 10% 100%); transform: rotate(14deg);"></div>
-<h2 style="position: relative; margin: 0; font-size: 26px; line-height: 1.3; letter-spacing: -0.02em;">AI 빈집 분석,<br>곧 만나요</h2>
-<div style="position: relative; width: 100%;"><form style="width: 100%; height: 64px; display: flex; align-items: stretch; background: #FFFFFF; border: 4px solid #FF4100; border-radius: 18px; overflow: hidden; box-sizing: border-box;">
+<h2 style="position: relative; margin: 0; font-size: 26px; line-height: 1.3; letter-spacing: -0.02em;">AI 빈집 분석,<br>지금 해 보세요</h2>
+<div style="position: relative; width: 100%;"><form action="https://ai.yoohuu.kr/" method="get" style="width: 100%; height: 64px; display: flex; align-items: stretch; background: #FFFFFF; border: 4px solid #FF4100; border-radius: 18px; overflow: hidden; box-sizing: border-box;">
 <label for="mo-addr2" style="display: flex; align-items: center; padding-left: 12px; color: #D63800;">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="빈집 주소"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"></path><circle cx="12" cy="10" r="2.4"></circle></svg>
 </label>
-<input id="mo-addr2" type="text" placeholder="추후 서비스 예정" disabled aria-disabled="true" title="AI 빈집 분석은 추후 서비스 예정입니다" style="flex: 1 1 auto; min-width: 0; padding: 0 8px; border: 0; outline: none; background: transparent; font-family: inherit; font-size: 16px; font-weight: 600; color: #111111;">
-<button type="button" aria-label="사진 첨부 (추후 서비스 예정)" disabled title="추후 서비스 예정" style="cursor: not-allowed; flex: 0 0 44px; border: 0; border-left: 1px solid #E8E7E2; background: #FFFFFF; color: #3D3D3D; display: flex; align-items: center; justify-content: center;">
+<input id="mo-addr2" name="address" type="text" placeholder="빈집 주소 입력" autocomplete="street-address" enterkeyhint="go" style="flex: 1 1 auto; min-width: 0; padding: 0 8px; border: 0; outline: none; background: transparent; font-family: inherit; font-size: 16px; font-weight: 600; color: #111111;">
+<button type="submit" aria-label="사진 첨부 (다음 화면에서 사진을 올려요)" title="사진은 다음 화면에서 올려요" style="cursor: pointer; flex: 0 0 44px; border: 0; border-left: 1px solid #E8E7E2; background: #FFFFFF; color: #3D3D3D; display: flex; align-items: center; justify-content: center;">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="3"></rect><circle cx="9" cy="11" r="1.8"></circle><path d="m21 17-5-5-8 8"></path></svg>
 </button>
-<a href="M-ReportE.html" style="flex: 0 0 auto; margin: 5px; padding: 0 14px; border-radius: 12px; background: #FF4100; color: #FFFFFF; font-size: 16px; font-weight: 800; display: flex; align-items: center; text-decoration: none;">샘플 보기</a>
+<button type="submit" style="flex: 0 0 auto; margin: 5px; padding: 0 14px; border-radius: 12px; background: #FF4100; color: #FFFFFF; font-size: 16px; font-weight: 800; display: flex; align-items: center; border: 0; cursor: pointer; font-family: inherit;">분석하기</button>
 </form></div>
+<a href="M-ReportE.html" style="position: relative; font-size: 14px; font-weight: 800; color: #111111; text-underline-offset: 4px;">분석 샘플 먼저 보기 →</a>
 </div>
 </section>
 </main>
