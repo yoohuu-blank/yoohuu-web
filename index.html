@@ -520,5 +520,6 @@ html.yh-anim .yh-rv.yh-done{visibility:visible;translate:none}
   setTimeout(function(){rv.forEach(function(el){if(el.classList.contains('yh-rv')&&!el.classList.contains('yh-in')&&!el.classList.contains('yh-done')){var b=el.getBoundingClientRect();if(b.top<innerHeight&&b.bottom>0&&el.offsetParent){io.unobserve(el);el.classList.add('yh-done');}}});},3000);
 })();
 </script>
+<script src="ai-start.js" defer></script>
 </body>
 </html>

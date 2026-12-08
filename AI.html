@@ -293,7 +293,19 @@ html.yh-anim .yh-rv.yh-done{visibility:visible;translate:none}
   app.hidden=false;
   function showReport(){ head.style.display='none'; wrap.style.padding='0'; }
   if(report){ showReport(); frame.src=AI+'/analysises/'+encodeURIComponent(report); document.title='AI 빈집 분석 리포트 | 유휴'; }
-  else { frame.src=AI+'/embed?address='+encodeURIComponent(address); }
+  else {
+    var auto=q.get('start')==='1';
+    frame.src=AI+'/embed?address='+encodeURIComponent(address)+(auto?'&auto=1':'');
+    if(auto){
+      /* 메인에서 고른 사진을 꺼내 분석 화면이 준비되면 넘긴다 (ai-start.js) */
+      var job=null, frameReady=false, sent=false, taken=false;
+      var trySend=function(){ if(sent||!frameReady||!taken) return; sent=true; if(job&&job.files&&job.files.length){ frame.contentWindow.postMessage({source:'yoohuu-home',type:'start',address:job.address||address,files:job.files},AI); } };
+      window.__yhAiFrameReady=function(){ frameReady=true; trySend(); };
+      var takeJob=function(){ (window.yhAiPending?window.yhAiPending.take():Promise.resolve(null)).then(function(j){ job=j; }).catch(function(){}).then(function(){ taken=true; trySend(); }); };
+      if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',takeJob); else takeJob();
+      history.replaceState(null,'',location.pathname+'?address='+encodeURIComponent(address));
+    }
+  }
   window.addEventListener('message',function(e){
     if(e.origin!==AI) return;
     var d=e.data||{};
@@ -306,6 +318,7 @@ html.yh-anim .yh-rv.yh-done{visibility:visible;translate:none}
       window.scrollTo({top:0,behavior:'smooth'});
     }
     if(d.type==='title' && typeof d.title==='string' && d.title.length<120){ document.title=d.title; }
+    if(d.type==='ready' && window.__yhAiFrameReady){ window.__yhAiFrameReady(); }
     if(d.type==='scroll-top'){
       var y=app.getBoundingClientRect().top+window.pageYOffset-90;
       window.scrollTo({top:Math.max(0,y),behavior:'smooth'});
@@ -313,5 +326,6 @@ html.yh-anim .yh-rv.yh-done{visibility:visible;translate:none}
   });
 })();
 </script>
+<script src="ai-start.js" defer></script>
 </body>
 </html>
