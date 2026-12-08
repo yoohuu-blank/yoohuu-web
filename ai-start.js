@@ -83,9 +83,13 @@
         picker.value = '';
         if (!picked.length) return;
         files = files.concat(picked).slice(0, 70);
-        badge.textContent = String(files.length);
-        badge.style.display = 'block';
-        if (label) label.textContent = '사진 ' + files.length + '장';
+        // 글자가 있는 버튼(컴퓨터)은 '사진 N장', 아이콘만 있는 버튼(휴대폰)은 숫자 표시
+        if (label) {
+          label.textContent = '사진 ' + files.length + '장';
+        } else {
+          badge.textContent = String(files.length);
+          badge.style.display = 'block';
+        }
         if (!input.value.trim()) input.focus();
       });
     }
