@@ -8,7 +8,7 @@
 <meta property="og:description" content="지방의 빈집을 고쳐 다시 사는 집으로. 유휴하우스에서 한 달부터 살아 보세요.">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/f61f86d2a6cbd3c18e62fdd9d822043b.png">
-<script>(function(){var m=window.matchMedia('(max-width: 767px)').matches,mob=false;if(m!==mob&&!/[?&]view=/.test(location.search)){location.replace('M-Consult.html'+location.hash);}})();</script>
+<script>(function(){var m=window.matchMedia('(max-width: 767px)').matches,mob=false;if(m!==mob&&!/[?&]view=/.test(location.search)){location.replace('M-Consult.html'+location.search+location.hash);}})();</script>
 <link rel="preload" as="font" type="font/woff2" href="assets/183a34bba8d105322d47b6ca000266a2.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="assets/c30f1370baee7d5a25f8acfaedd791a7.woff2" crossorigin>
 <title>빈집 상담하기 | 유휴</title>
 <style>
@@ -198,5 +198,16 @@ h1,h2,h3{font-family:'NoonnuBasicGothic','Pretendard',sans-serif;font-weight:700
 })();
 </script>
 
+<script>
+/* AI 빈집 분석 리포트에서 '이 리포트로 상담하기'로 들어오면 주소와 리포트 링크를 미리 채운다. (?addr=…&report=…) */
+(function(){
+  var q=new URLSearchParams(location.search), addr=q.get('addr')||'', report=q.get('report')||'';
+  if(!addr&&!report) return;
+  if(report&&!/^https:\/\//.test(report)) report='';
+  var a=document.getElementById('cs-addr'), m=document.getElementById('cs-msg');
+  if(a&&addr&&!a.value) a.value=addr.slice(0,200);
+  if(m&&report&&!m.value) m.value='AI 빈집 분석 리포트를 보고 상담을 신청해요.\n리포트: '+report.slice(0,300)+'\n\n';
+})();
+</script>
 </body>
 </html>
