@@ -337,6 +337,10 @@ html.yh-anim .yh-rv.yh-done{visibility:visible;translate:none}
     }
     if(d.type==='title' && typeof d.title==='string' && d.title.length<120){ document.title=d.title; }
     if(d.type==='ready' && window.__yhAiFrameReady){ window.__yhAiFrameReady(); }
+    if(d.type==='lightbox' && Array.isArray(d.images) && window.yhLightbox){
+      var pics=d.images.filter(function(u){ return typeof u==='string' && u.indexOf(AI+'/m/p/')===0; });
+      if(pics.length) window.yhLightbox.open(pics, Math.max(0, Math.min(pics.length-1, d.index|0)));
+    }
     if(d.type==='scroll-top'){
       var y=app.getBoundingClientRect().top+window.pageYOffset-90;
       window.scrollTo({top:Math.max(0,y),behavior:'smooth'});
@@ -345,5 +349,6 @@ html.yh-anim .yh-rv.yh-done{visibility:visible;translate:none}
 })();
 </script>
 <script src="ai-start.js" defer></script>
+<script src="ai-lightbox.js" defer></script>
 </body>
 </html>
