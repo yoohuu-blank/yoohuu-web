@@ -31,7 +31,7 @@ h1,h2,h3{font-family:'NoonnuBasicGothic','Pretendard',sans-serif;font-weight:700
 
 <!-- ===== Header ===== -->
 <header style="position: sticky; top: 12px; z-index: 80; max-width: 1280px; margin: 22px auto 0; padding: 0 clamp(16px, 3vw, 32px);">
-<div style="height: 68px; padding: 0 12px 0 24px; display: flex; align-items: center; gap: 16px; background: #FFFFFF; border: 1px solid #B7B6AD; border-radius: 999px; box-shadow: 0 8px 22px rgba(80,60,30,0.18);">
+<div style="height: 68px; padding: 0 12px 0 24px; display: flex; align-items: center; gap: 16px; background: #FFFFFF; border: 1px solid #9E9D93; border-radius: 999px; box-shadow: 0 8px 22px rgba(80,60,30,0.20);">
 <a href="./" style="display: flex;"><img src="assets/f61f86d2a6cbd3c18e62fdd9d822043b.png" alt="유휴 홈" style="width: 72px; height: auto; display: block;"></a>
 <nav class="me-nav" aria-label="주 메뉴" style="margin-left: auto; gap: 6px;">
 
@@ -45,7 +45,7 @@ h1,h2,h3{font-family:'NoonnuBasicGothic','Pretendard',sans-serif;font-weight:700
 
 </nav>
 <a href="Consult.html" style="margin-left: -10px; height: 40px; padding: 0 12px; display: inline-flex; align-items: center; font-size: 15px; font-weight: 700; text-decoration: none;">상담하기</a>
-<a href="AI.html" aria-current="page" style="height: 44px; padding: 0 18px; display: inline-flex; align-items: center; border-radius: 999px; background: #111111; color: #FFFFFF; font-size: 14px; font-weight: 800; text-decoration: none; white-space: nowrap; box-shadow: 0 4px 10px rgba(80,60,30,0.21);">AI 빈집분석</a>
+<a href="AI.html" aria-current="page" style="height: 44px; padding: 0 18px; display: inline-flex; align-items: center; border-radius: 999px; background: #111111; color: #FFFFFF; font-size: 14px; font-weight: 800; text-decoration: none; white-space: nowrap; box-shadow: 0 4px 10px rgba(80,60,30,0.23);">AI 빈집분석</a>
 </div>
 </header>
 
@@ -53,7 +53,7 @@ h1,h2,h3{font-family:'NoonnuBasicGothic','Pretendard',sans-serif;font-weight:700
 <!-- ===== AI 분석 화면 (ai.yoohuu.kr 화면을 이 페이지 안에 보여줌. ?address= 또는 ?report= 일 때만) ===== -->
 <section id="yh-ai-app" hidden style="padding-top: 40px;">
 <div id="yh-ai-head" style="max-width: 880px; margin: 0 auto 20px; padding: 0 clamp(16px, 3vw, 32px); text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px;">
-<span style="display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 14px; background: #FFFFFF; border: 1px solid #B7B6AD; border-radius: 999px; font-size: 13px; font-weight: 800; box-shadow: 0 4px 10px rgba(80,60,30,0.21);"><span style="width: 8px; height: 8px; border-radius: 999px; background: #FF4100;"></span>유휴 AI 빈집 분석 · 무료</span>
+<span style="display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 14px; background: #FFFFFF; border: 1px solid #9E9D93; border-radius: 999px; font-size: 13px; font-weight: 800; box-shadow: 0 4px 10px rgba(80,60,30,0.23);"><span style="width: 8px; height: 8px; border-radius: 999px; background: #FF4100;"></span>유휴 AI 빈집 분석 · 무료</span>
 <h1 style="margin: 0; font-size: clamp(34px, 3.4vw, 46px); font-weight: 900; line-height: 1.25; letter-spacing: -0.02em;">AI 빈집 분석</h1>
 <p style="margin: 0; font-size: 17px; font-weight: 600; line-height: 1.7; color: #3D3D3D;">주소를 고르고 사진을 올리면, 이 화면에서 바로 리포트를 받아볼 수 있어요.<br><strong style="color: #D63800;">분석에는 2~5분 정도 걸려요.</strong></p>
 </div>
@@ -67,7 +67,7 @@ h1,h2,h3{font-family:'NoonnuBasicGothic','Pretendard',sans-serif;font-weight:700
 <section data-ai-intro data-aih="orange" style="max-width: 1280px; margin: 28px auto 0; padding: 0 clamp(12px, 3vw, 32px);">
 <style>
 /* AI 페이지 첫 화면 시안: ?style=orange | white | plain */
-.aih { position: relative; border-radius: 32px; overflow: hidden; padding: clamp(40px, 5vw, 72px) clamp(12px, 3vw, 40px); display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 22px rgba(80,60,30,0.18); }
+.aih { position: relative; border-radius: 32px; overflow: hidden; padding: clamp(40px, 5vw, 72px) clamp(12px, 3vw, 40px); display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 22px rgba(80,60,30,0.20); }
 .aih-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .aih-shade { position: absolute; inset: 0; background: linear-gradient(rgba(17,17,17,0.42), rgba(17,17,17,0.55)); }
 .aih-shape { position: relative; width: min(1100px, 100%); aspect-ratio: 5 / 3; clip-path: polygon(0% 33.3%, 35% 0%, 65% 16.7%, 90% 0%, 100% 66.7%, 70% 100%, 35% 83.3%, 10% 100%); display: flex; align-items: center; justify-content: center; }
@@ -82,7 +82,7 @@ h1,h2,h3{font-family:'NoonnuBasicGothic','Pretendard',sans-serif;font-weight:700
 [data-aih="white"] .aih-h1, [data-aih="white"] .aih-link { color: #111111; }
 [data-aih="white"] .aih-accent, [data-aih="white"] .aih-note strong { color: #FF4100; }
 [data-aih="white"] .aih-lead, [data-aih="white"] .aih-note { color: #3D3D3D; }
-[data-aih="white"] .aih-form { border-color: #FF4100 !important; box-shadow: 0 12px 30px rgba(80,60,30,0.26) !important; }
+[data-aih="white"] .aih-form { border-color: #FF4100 !important; box-shadow: 0 12px 30px rgba(80,60,30,0.29) !important; }
 /* ③ 로고 없이 사진 + 흰 글자 */
 [data-aih="plain"] .aih { min-height: 600px; }
 [data-aih="plain"] .aih-shade { background: linear-gradient(rgba(17,17,17,0.50), rgba(17,17,17,0.66)); }
@@ -113,7 +113,7 @@ h1,h2,h3{font-family:'NoonnuBasicGothic','Pretendard',sans-serif;font-weight:700
 <div class="aih-shade" aria-hidden="true"></div>
 <div class="aih-shape">
 <div class="aih-in">
-<span style="display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 14px; background: #FFFFFF; border: 1px solid #B7B6AD; border-radius: 999px; font-size: 13px; font-weight: 800; box-shadow: 0 4px 10px rgba(80,60,30,0.21);"><span style="width: 8px; height: 8px; border-radius: 999px; background: #FF4100;"></span>유휴 AI 빈집 분석 · 무료</span>
+<span style="display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 14px; background: #FFFFFF; border: 1px solid #9E9D93; border-radius: 999px; font-size: 13px; font-weight: 800; box-shadow: 0 4px 10px rgba(80,60,30,0.23);"><span style="width: 8px; height: 8px; border-radius: 999px; background: #FF4100;"></span>유휴 AI 빈집 분석 · 무료</span>
 <h1 class="aih-h1" style="margin: 0; font-size: clamp(36px, 3.8vw, 54px); font-weight: 900; line-height: 1.2; letter-spacing: -0.02em;">우리 집 빈집,<br><span class="aih-accent">AI로 먼저 살펴보세요</span></h1>
 <p style="margin: 0; max-width: 640px; font-size: 18px; font-weight: 600; line-height: 1.7;" class="aih-lead">주소와 사진만 넣으면 건물 노후도, 리모델링 견적, 단기임대 수익성까지 <br>한 장의 리포트로 정리해 드려요. 리포트로 바로 유휴와 상담할 수도 있어요.</p>
 
@@ -147,18 +147,18 @@ h1,h2,h3{font-family:'NoonnuBasicGothic','Pretendard',sans-serif;font-weight:700
 <h2 style="margin: 0; font-size: 34px; line-height: 1.25; letter-spacing: -0.02em;">사진과 공공데이터로 세 가지를 알려드려요</h2>
 </div>
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;">
-<div style="position: relative; padding: 34px 26px 28px; background: #FFFFFF; border: 1px solid #B7B6AD; border-radius: 24px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 8px 22px rgba(80,60,30,0.18);">
-<span style="position: absolute; left: 24px; top: -17px; height: 34px; padding: 0 14px; display: inline-flex; align-items: center; background: #FFFFFF; border: 1px solid #B7B6AD; border-radius: 999px; font-size: 15px; font-weight: 900; color: #111111; letter-spacing: 0.01em; box-shadow: 0 4px 10px rgba(80,60,30,0.21);">01</span>
+<div style="position: relative; padding: 34px 26px 28px; background: #FFFFFF; border: 1px solid #9E9D93; border-radius: 24px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 8px 22px rgba(80,60,30,0.20);">
+<span style="position: absolute; left: 24px; top: -17px; height: 34px; padding: 0 14px; display: inline-flex; align-items: center; background: #FFFFFF; border: 1px solid #9E9D93; border-radius: 999px; font-size: 15px; font-weight: 900; color: #111111; letter-spacing: 0.01em; box-shadow: 0 4px 10px rgba(80,60,30,0.23);">01</span>
 <h3 style="margin: 0; font-size: 26px; letter-spacing: -0.02em;">건물 노후도</h3>
 <p style="margin: 0; font-size: 16px; line-height: 1.65; color: #3D3D3D;">지붕·외벽·창호·설비·내부 마감 5가지를 사진으로 살펴 상태 등급을 매겨요.</p>
 </div>
-<div style="position: relative; padding: 34px 26px 28px; background: #FFFFFF; border: 1px solid #B7B6AD; border-radius: 24px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 8px 22px rgba(80,60,30,0.18);">
-<span style="position: absolute; left: 24px; top: -17px; height: 34px; padding: 0 14px; display: inline-flex; align-items: center; background: #FFFFFF; border: 1px solid #B7B6AD; border-radius: 999px; font-size: 15px; font-weight: 900; color: #111111; letter-spacing: 0.01em; box-shadow: 0 4px 10px rgba(80,60,30,0.21);">02</span>
+<div style="position: relative; padding: 34px 26px 28px; background: #FFFFFF; border: 1px solid #9E9D93; border-radius: 24px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 8px 22px rgba(80,60,30,0.20);">
+<span style="position: absolute; left: 24px; top: -17px; height: 34px; padding: 0 14px; display: inline-flex; align-items: center; background: #FFFFFF; border: 1px solid #9E9D93; border-radius: 999px; font-size: 15px; font-weight: 900; color: #111111; letter-spacing: 0.01em; box-shadow: 0 4px 10px rgba(80,60,30,0.23);">02</span>
 <h3 style="margin: 0; font-size: 26px; letter-spacing: -0.02em;">리모델링 견적</h3>
 <p style="margin: 0; font-size: 16px; line-height: 1.65; color: #3D3D3D;">철거·구조, 지붕·외벽, 창호·단열, 설비, 내부 마감 다섯 묶음으로 대략적인 공사비 범위를 알려드려요.</p>
 </div>
-<div style="position: relative; padding: 34px 26px 28px; background: #FFFFFF; border: 1px solid #B7B6AD; border-radius: 24px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 8px 22px rgba(80,60,30,0.18);">
-<span style="position: absolute; left: 24px; top: -17px; height: 34px; padding: 0 14px; display: inline-flex; align-items: center; background: #FFFFFF; border: 1px solid #B7B6AD; border-radius: 999px; font-size: 15px; font-weight: 900; color: #111111; letter-spacing: 0.01em; box-shadow: 0 4px 10px rgba(80,60,30,0.21);">03</span>
+<div style="position: relative; padding: 34px 26px 28px; background: #FFFFFF; border: 1px solid #9E9D93; border-radius: 24px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 8px 22px rgba(80,60,30,0.20);">
+<span style="position: absolute; left: 24px; top: -17px; height: 34px; padding: 0 14px; display: inline-flex; align-items: center; background: #FFFFFF; border: 1px solid #9E9D93; border-radius: 999px; font-size: 15px; font-weight: 900; color: #111111; letter-spacing: 0.01em; box-shadow: 0 4px 10px rgba(80,60,30,0.23);">03</span>
 <h3 style="margin: 0; font-size: 26px; letter-spacing: -0.02em;">단기임대 수익성</h3>
 <p style="margin: 0; font-size: 16px; line-height: 1.65; color: #3D3D3D;">월 평균 매출과 운영비, 월 순수익을 계산하고 공사비를 몇 년이면 회수하는지 보여드려요.</p>
 </div>
@@ -166,32 +166,32 @@ h1,h2,h3{font-family:'NoonnuBasicGothic','Pretendard',sans-serif;font-weight:700
 </section>
 
 <!-- ===== Steps ===== -->
-<section style="margin-top: 104px; background: #FFFFFF; border: 1px solid #B7B6AD; border-radius: 32px; padding: 48px clamp(20px, 3vw, 44px) 46px; display: flex; flex-direction: column; gap: 32px; box-shadow: 0 8px 22px rgba(80,60,30,0.18);">
+<section style="margin-top: 104px; background: #FFFFFF; border: 1px solid #9E9D93; border-radius: 32px; padding: 48px clamp(20px, 3vw, 44px) 46px; display: flex; flex-direction: column; gap: 32px; box-shadow: 0 8px 22px rgba(80,60,30,0.20);">
 <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap;">
 <div style="display: flex; flex-direction: column; gap: 10px;">
 <span style="font-size: 14px; font-weight: 800; color: #D63800;">이렇게 진행돼요</span>
 <h2 style="margin: 0; font-size: 34px; line-height: 1.25; letter-spacing: -0.02em;">주소와 사진만 있으면 돼요</h2>
 </div>
-<a href="Consult.html" style="height: 48px; padding: 0 22px; display: inline-flex; align-items: center; border-radius: 999px; background: #111111; color: #FFFFFF; font-size: 14px; font-weight: 800; text-decoration: none; box-shadow: 0 4px 10px rgba(80,60,30,0.21);">빈집 상담하기 · 070-7678-4623</a>
+<a href="Consult.html" style="height: 48px; padding: 0 22px; display: inline-flex; align-items: center; border-radius: 999px; background: #111111; color: #FFFFFF; font-size: 14px; font-weight: 800; text-decoration: none; box-shadow: 0 4px 10px rgba(80,60,30,0.23);">빈집 상담하기 · 070-7678-4623</a>
 </div>
 <ol style="margin: 0; padding: 18px 0 0; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px;">
-<li style="position: relative; padding: 30px 18px 22px; border: 1px solid #B7B6AD; border-radius: 18px; background: #FF4100; color: #FFFFFF; display: flex; flex-direction: column; gap: 8px;">
-<span style="position: absolute; left: 18px; top: -17px; height: 34px; padding: 0 14px; display: inline-flex; align-items: center; background: #FFFFFF; border: 1px solid #B7B6AD; border-radius: 999px; font-size: 15px; font-weight: 900; color: #111111; letter-spacing: 0.01em; box-shadow: 0 4px 10px rgba(80,60,30,0.21);">01</span>
+<li style="position: relative; padding: 30px 18px 22px; border: 1px solid #9E9D93; border-radius: 18px; background: #FF4100; color: #FFFFFF; display: flex; flex-direction: column; gap: 8px;">
+<span style="position: absolute; left: 18px; top: -17px; height: 34px; padding: 0 14px; display: inline-flex; align-items: center; background: #FFFFFF; border: 1px solid #9E9D93; border-radius: 999px; font-size: 15px; font-weight: 900; color: #111111; letter-spacing: 0.01em; box-shadow: 0 4px 10px rgba(80,60,30,0.23);">01</span>
 <span style="font-size: 18px; font-weight: 800; letter-spacing: -0.01em;">주소 입력</span>
 <span style="font-size: 14px; line-height: 1.6; color: #FFFFFF;">분석할 빈집의 도로명 주소를 넣어요.</span>
 </li>
-<li style="position: relative; padding: 30px 18px 22px; border: 1px solid #B7B6AD; border-radius: 18px; background: #FFFFFF; color: #111111; display: flex; flex-direction: column; gap: 8px;">
-<span style="position: absolute; left: 18px; top: -17px; height: 34px; padding: 0 14px; display: inline-flex; align-items: center; background: #FFFFFF; border: 1px solid #B7B6AD; border-radius: 999px; font-size: 15px; font-weight: 900; color: #111111; letter-spacing: 0.01em; box-shadow: 0 4px 10px rgba(80,60,30,0.21);">02</span>
+<li style="position: relative; padding: 30px 18px 22px; border: 1px solid #9E9D93; border-radius: 18px; background: #FFFFFF; color: #111111; display: flex; flex-direction: column; gap: 8px;">
+<span style="position: absolute; left: 18px; top: -17px; height: 34px; padding: 0 14px; display: inline-flex; align-items: center; background: #FFFFFF; border: 1px solid #9E9D93; border-radius: 999px; font-size: 15px; font-weight: 900; color: #111111; letter-spacing: 0.01em; box-shadow: 0 4px 10px rgba(80,60,30,0.23);">02</span>
 <span style="font-size: 18px; font-weight: 800; letter-spacing: -0.01em;">사진 첨부</span>
 <span style="font-size: 14px; line-height: 1.6; color: #111111;">집 안팎 사진을 여러 장 올려요. 많을수록 정확해요.</span>
 </li>
-<li style="position: relative; padding: 30px 18px 22px; border: 1px solid #B7B6AD; border-radius: 18px; background: #FFFFFF; color: #111111; display: flex; flex-direction: column; gap: 8px;">
-<span style="position: absolute; left: 18px; top: -17px; height: 34px; padding: 0 14px; display: inline-flex; align-items: center; background: #FFFFFF; border: 1px solid #B7B6AD; border-radius: 999px; font-size: 15px; font-weight: 900; color: #111111; letter-spacing: 0.01em; box-shadow: 0 4px 10px rgba(80,60,30,0.21);">03</span>
+<li style="position: relative; padding: 30px 18px 22px; border: 1px solid #9E9D93; border-radius: 18px; background: #FFFFFF; color: #111111; display: flex; flex-direction: column; gap: 8px;">
+<span style="position: absolute; left: 18px; top: -17px; height: 34px; padding: 0 14px; display: inline-flex; align-items: center; background: #FFFFFF; border: 1px solid #9E9D93; border-radius: 999px; font-size: 15px; font-weight: 900; color: #111111; letter-spacing: 0.01em; box-shadow: 0 4px 10px rgba(80,60,30,0.23);">03</span>
 <span style="font-size: 18px; font-weight: 800; letter-spacing: -0.01em;">AI 분석</span>
 <span style="font-size: 14px; line-height: 1.6; color: #111111;">건축물대장·실거래가·주변 시설과 사진을 함께 살펴요. 보통 2~5분 걸려요.</span>
 </li>
-<li style="position: relative; padding: 30px 18px 22px; border: 1px solid #B7B6AD; border-radius: 18px; background: #FFFFFF; color: #111111; display: flex; flex-direction: column; gap: 8px;">
-<span style="position: absolute; left: 18px; top: -17px; height: 34px; padding: 0 14px; display: inline-flex; align-items: center; background: #FFFFFF; border: 1px solid #B7B6AD; border-radius: 999px; font-size: 15px; font-weight: 900; color: #111111; letter-spacing: 0.01em; box-shadow: 0 4px 10px rgba(80,60,30,0.21);">04</span>
+<li style="position: relative; padding: 30px 18px 22px; border: 1px solid #9E9D93; border-radius: 18px; background: #FFFFFF; color: #111111; display: flex; flex-direction: column; gap: 8px;">
+<span style="position: absolute; left: 18px; top: -17px; height: 34px; padding: 0 14px; display: inline-flex; align-items: center; background: #FFFFFF; border: 1px solid #9E9D93; border-radius: 999px; font-size: 15px; font-weight: 900; color: #111111; letter-spacing: 0.01em; box-shadow: 0 4px 10px rgba(80,60,30,0.23);">04</span>
 <span style="font-size: 18px; font-weight: 800; letter-spacing: -0.01em;">리포트와 상담</span>
 <span style="font-size: 14px; line-height: 1.6; color: #111111;">리포트를 저장·공유하고, 그 리포트로 바로 유휴와 상담할 수 있어요.</span>
 </li>
@@ -203,7 +203,7 @@ h1,h2,h3{font-family:'NoonnuBasicGothic','Pretendard',sans-serif;font-weight:700
 
 <!-- ===== Mint strip ===== -->
 <div style="position: relative; background: #E3F3EC;">
-<div aria-hidden="true" style="position: absolute; right: 72px; top: -50px; width: 92px; height: 92px; border-radius: 999px; background: #FFFFFF; border: 1px solid #B7B6AD; display: flex; align-items: center; justify-content: center; transform: rotate(-10deg);">
+<div aria-hidden="true" style="position: absolute; right: 72px; top: -50px; width: 92px; height: 92px; border-radius: 999px; background: #FFFFFF; border: 1px solid #9E9D93; display: flex; align-items: center; justify-content: center; transform: rotate(-10deg);">
 <img loading="lazy" decoding="async" src="assets/f61f86d2a6cbd3c18e62fdd9d822043b.png" alt="" style="width: 66px; height: auto; display: block;">
 </div>
 <a href="Consult.html" style="height: 54px; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 15px; font-weight: 800; text-decoration: none;">빈집 상담 070-7678-4623 · 유휴하우스 입주 문의 <span aria-hidden="true">→</span></a>
