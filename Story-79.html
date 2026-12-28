@@ -271,17 +271,17 @@ html.yh-anim .yh-rv.yh-done{visibility:visible;translate:none}
 <style id="yh-fab-css">
 .yh-fab{position:fixed;right:28px;bottom:calc(28px + env(safe-area-inset-bottom,0px));z-index:60;font-family:Pretendard,'Noto Sans KR',system-ui,sans-serif;line-height:1}
 .yh-fab[hidden]{display:none}
-.yh-fab a,.yh-fab a:hover{position:relative;display:flex;align-items:center;justify-content:center;white-space:nowrap;min-width:42px;height:42px;padding:0 15px;box-sizing:border-box;background:#FFD23F;color:#111111;border:1.5px solid #111111;border-radius:13px;font-size:15px;font-weight:800;text-decoration:none;box-shadow:0 4px 10px rgba(80,60,30,0.23)}
+.yh-fab a,.yh-fab a:hover{position:relative;display:flex;align-items:center;justify-content:center;white-space:nowrap;min-width:52px;height:54px;padding:0 20px;box-sizing:border-box;background:#FFD23F;color:#111111;border:1.5px solid #111111;border-radius:16px;font-size:18px;font-weight:800;text-decoration:none;box-shadow:0 4px 10px rgba(80,60,30,0.23)}
 .yh-fab a::before{content:"";position:absolute;inset:-6px}
-.yh-fab a::after{content:"";position:absolute;right:14px;top:calc(100% - .2px);width:17px;height:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 12'%3E%3Cpath d='M1 0L12.5 10.5 16 0z' fill='%23FFD23F'/%3E%3Cpath d='M.9.75L12.5 10.6 15.9.75' fill='none' stroke='%23111' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") 0 0/100% 100%}
+.yh-fab a::after{content:"";position:absolute;right:18px;top:calc(100% - .2px);width:20px;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 12'%3E%3Cpath d='M1 0L12.5 10.5 16 0z' fill='%23FFD23F'/%3E%3Cpath d='M.9.75L12.5 10.6 15.9.75' fill='none' stroke='%23111' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") 0 0/100% 100%}
 .yh-fab span{display:inline-block;overflow:hidden;white-space:pre;max-width:9em;padding:3px 0;transition:max-width .28s,opacity .18s}
-.yh-fab b{display:inline-block;overflow:hidden;max-width:0;opacity:0;font-size:21px;font-weight:900;transition:max-width .28s,opacity .18s}
-.yh-fab.sm span{max-width:0;opacity:0}.yh-fab.sm b{max-width:1em;opacity:1}
-.yh-fab button{position:absolute;right:-9px;top:-11px;width:20px;height:20px;padding:0;border:1.5px solid #111111;border-radius:999px;background:#FFFFFF;color:#111111;font:800 10px/1 Pretendard,sans-serif;cursor:pointer;-webkit-appearance:none;appearance:none}
+.yh-fab b{display:inline-block;overflow:hidden;max-width:0;opacity:0;font-size:26px;font-weight:900;transition:max-width .28s,opacity .18s}
+.yh-fab.sm a::after{right:9px;width:17px;height:12px}.yh-fab.sm span{max-width:0;opacity:0}.yh-fab.sm b{max-width:1em;opacity:1}
+.yh-fab button{position:absolute;right:-10px;top:-12px;width:24px;height:24px;padding:0;border:1.5px solid #111111;border-radius:999px;background:#FFFFFF;color:#111111;font:800 12px/1 Pretendard,sans-serif;cursor:pointer;-webkit-appearance:none;appearance:none}
 .yh-fab button::after{content:"";position:absolute;inset:-12px -12px 0 -4px}
 .yh-fab a:focus-visible,.yh-fab button:focus-visible{outline:3px solid #111111;outline-offset:3px}
-@media (max-width:767px){.yh-fab{right:16px;bottom:calc(20px + env(safe-area-inset-bottom,0px))}.yh-fab a,.yh-fab a:hover{height:38px;min-width:40px;padding:0 13px;font-size:14px}}
-@media (max-width:767px){.yh-fab.top{right:10px;bottom:12px}.yh-fab.top button{display:none}}
+@media (max-width:767px){.yh-fab{right:16px;bottom:calc(20px + env(safe-area-inset-bottom,0px))}.yh-fab a,.yh-fab a:hover{height:48px;min-width:48px;padding:0 16px;font-size:16px}}
+@media (max-width:767px){.yh-fab.top{right:10px;bottom:12px}.yh-fab.top a,.yh-fab.top a:hover{height:40px;min-width:42px;padding:0 13px}.yh-fab.top b{font-size:22px}.yh-fab.top button{display:none}}
 /* 집 상세 PC: 낮은 창에서는 오른쪽 '임대 정보' 카드의 예약 버튼을 가리지 않게 왼쪽 아래로 */
 @media (min-width:768px) and (max-width:1560px) and (max-height:860px){.yh-fab.house{right:auto;left:28px}.yh-fab.house a::after{right:auto;left:14px;transform:scaleX(-1)}}
 @media (prefers-reduced-motion:reduce){.yh-fab *{transition:none!important}}@media print{.yh-fab{display:none}}
