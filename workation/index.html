@@ -237,6 +237,7 @@ header .btn{transition:opacity .2s,visibility .2s}header .sec{transition:transfo
 @media(max-width:640px){.hero .hf{display:flex;align-items:flex-start}.hero .acts{display:flex;gap:8px}.hero .acts .btn{width:auto;flex:none;min-height:44px;height:44px;padding:0 16px;font-size:15px}.hero .in{padding-bottom:20px}}
 /* 아이폰 사파리는 움직이는 동안 둥근 모서리 잘라내기를 놓쳐 사진이 휴대폰 밖으로 삐져나온다. 테두리와 화면 두 곳에서 확실히 자른다 */
 .demo .phone{isolation:isolate;clip-path:inset(0 round 47px)}.pin{isolation:isolate}.pv{border-radius:0 0 37px 37px;clip-path:inset(0 round 0 0 37px 37px)}
+.op{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:inherit;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -334,14 +335,14 @@ header .btn{transition:opacity .2s,visibility .2s}header .sec{transition:transfo
 </div></section>
 
 <section class="end" id="apply"><img class="ebg" src="img/end3.jpg" width="1582" height="2700" alt="유휴하우스 여수남산에서 의자에 앉아 바다를 보는 사람" loading="lazy"><div class="in">
-<form id="form"><div class="eh"><h2>다음 워케이션,<br>어디로 갈까요?</h2><p>숙소 14곳의 사진과 크레딧을 한 권에 담아 보내 드려요.</p></div>
+<form id="form"><div class="eh"><h2>다음 워케이션,<br>어디로 갈까요?</h2><p>숙소 14곳의 사진과 크레딧을 바로 받아 보세요.</p></div>
 <label>이름<input name="name" autocomplete="name" required></label>
 <label>회사<input name="company" autocomplete="organization" required></label>
 <label>전화번호<input name="phone" type="tel" autocomplete="tel" placeholder="010-0000-0000" required></label>
 <label>이메일<input name="email" type="email" autocomplete="email" placeholder="메일 주소" required></label>
 <select name="stay" id="wish" hidden><option value="">아직 못 골랐어요</option></select>
 <label class="ok"><input type="checkbox" name="consent" required><span>개인정보 수집과 이용에 동의해요</span></label>
-<details><summary>내용 보기</summary><p>이름, 회사, 전화번호, 이메일, 둘러본 숙소를 소개서 발송과 상담 안내에 써요. 삭제를 요청하면 바로 지워요. 동의하지 않으면 소개서를 받을 수 없어요.</p></details>
+<details><summary>내용 보기</summary><p>이름, 회사, 전화번호, 이메일, 둘러본 숙소를 소개서 제공과 상담 안내에 써요. 삭제를 요청하면 바로 지워요. 동의하지 않으면 소개서를 받을 수 없어요.</p></details>
 <button class="btn o">소개서 받기</button><p class="msg" id="msg" role="status"></p>
 </form></div></section>
 </main>
@@ -451,17 +452,21 @@ function route(){
 const over=()=>document.body.classList.toggle('over',!$('top').hidden&&scrollY<$('hero').offsetHeight-90);
 addEventListener('scroll',over,{passive:true});document.addEventListener('touchstart',()=>{},{passive:true});addEventListener('resize',over);over();
 addEventListener('hashchange',()=>{route();over()});if(location.hash.startsWith('#/')){route();over()}
-// 신청은 yoohuu@blankin.net으로 받는다. 서버가 없어 방문자의 메일 앱에 내용을 채워 주고, 보내기는 방문자가 누른다.
-// 자동 발송으로 바꿀 때는 이 함수에서 body를 발송 서버로 보내면 된다.
-$('form').onsubmit=e=>{e.preventDefault();
- const f=e.target,v=n=>f.elements[n].value.trim(),to='yoohuu@blankin.net',
-  body=['이름: '+v('name'),'회사: '+v('company'),'전화번호: '+v('phone'),'이메일: '+v('email'),'관심 숙소: '+$('wish').selectedOptions[0].textContent,'개인정보 수집과 이용: 동의'].join('\r\n'),
-  a=document.createElement('a'),b=document.createElement('button');
- a.href='mailto:'+to+'?subject='+encodeURIComponent('[유휴워크인] 소개서 신청, '+v('company')+' '+v('name'))+'&body='+encodeURIComponent(body);
- $('msg').textContent='메일 앱이 열리면 보내기를 눌러 주세요. 그래야 신청이 끝나요. 열리지 않으면 신청 내용을 복사해 '+to+'으로 보내 주세요. ';
- b.type='button';b.textContent='신청 내용 복사하기';b.style.cssText='font:inherit;font-weight:600;color:inherit;background:none;border:0;padding:10px 0;text-decoration:underline;cursor:pointer;display:block';
- b.onclick=async()=>{try{await navigator.clipboard.writeText(body);b.textContent='복사했어요'}catch{b.textContent='복사하지 못했어요. 전화로 알려 주세요'}};
- $('msg').append(b);a.click()};
+// 소개서 받기: 누르면 PDF를 바로 내려받고, 신청 내용은 yoohuu.kr 상담 신청(Consult.html)과 같은 구글 앱스스크립트로 보낸다.
+// 구글 시트에 한 줄 쌓이고 yoohuu@blankin.net으로 알림 메일이 간다. 빈집 주소 칸(addr)에는 소개서 신청이라고 적어 구분한다.
+{const PDF='yoohuu-workin.pdf',TO='https://script.google.com/macros/s/AKfycbzdGIpqHwKB_OV1u26pm_hnQy-N-_rbJhpwl21gl-wk6OtUgtshp3wqs-QmXHI2mtM/exec';let sent='';
+$('form').onsubmit=async e=>{e.preventDefault();
+ const f=e.target,b=f.querySelector('button'),v=n=>f.elements[n].value.trim(),a=document.createElement('a'),m=$('msg');
+ a.href=PDF;a.download='유휴워크인_소개서.pdf';document.body.append(a);a.click();a.remove();
+ const say=t=>{m.textContent=t+' ';const o=document.createElement('a');o.href=PDF;o.target='_blank';o.rel='noopener';o.textContent='소개서 열기';o.className='op';m.append(o)};
+ say('소개서를 내려받고 있어요. 받아지지 않으면 눌러 주세요.');
+ const data={name:v('name'),contact:v('phone')+', '+v('email'),addr:'[유휴워크인 소개서 신청] '+v('company'),
+  msg:'회사: '+v('company')+'\n전화번호: '+v('phone')+'\n이메일: '+v('email')+'\n관심 숙소: '+$('wish').selectedOptions[0].textContent+'\n개인정보 수집과 이용: 동의',website:'',page:location.href},key=JSON.stringify(data);
+ if(key===sent)return;
+ b.disabled=true;let ok=false;
+ try{const j=await(await fetch(TO,{method:'POST',body:new URLSearchParams(data)})).json();ok=!!(j&&j.ok)}catch{}
+ b.disabled=false;if(ok)sent=key;
+ say(ok?'소개서를 받았어요. 궁금한 점은 상담으로 안내해 드릴게요.':'소개서는 받을 수 있지만 신청 내용은 전해지지 않았어요. 상담이 필요하면 070-7678-4623으로 연락해 주세요.')}}
 $('copy').onclick=async()=>{
  const b=$('copy'),x='워케이션 숙소 예약 서비스 유휴워크인을 제안드려요.\n\n'+[...$('brief').children].map(d=>d.children[0].textContent+'\n'+d.children[1].textContent).join('\n\n')+'\n\n문의: 070-7678-4623, yoohuu@blankin.net\nhttps://workin.yoohuu.kr/';
  try{await navigator.clipboard.writeText(x);b.textContent='복사했어요'}catch{getSelection().selectAllChildren($('brief'));b.textContent='내용을 선택했어요. 직접 복사해 주세요'}
