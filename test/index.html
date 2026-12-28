@@ -140,7 +140,7 @@ const jo=(w,a,b)=>w+((w.charCodeAt(w.length-1)-44032)%28?a:b);
 const shTop='<div class="top"><span class="chip dot" style="align-self:center">친구가 보낸 결과</span><button class="tx" data-do="try">나도 해 보기</button></div>';
 const tryCard=(t,d,b)=>`<div class="pc y" style="margin-top:40px"><h2>${t}</h2><p style="font-weight:700">${d}</p><button class="btn go" data-do="try">${b}</button></div>`;
 const last=(t,d,b,c='or')=>`<div class="${c}" style="margin-top:40px"><h2>${t}</h2><p>${d}</p><div class="btns">${b}</div><div class="btns"><button class="btn l" data-do="share">결과 공유하기</button><button class="btn l" data-do="again">다시 하기</button></div></div>`;
-const shareText=()=>{if(S.v=='live'){const a=norm(S.a),k=rank(a)[0].k;return`나에게 맞는 유휴하우스는 ${H[k][0]}! 나는 ${jo(TY[a[2]][a[3]][0],"이래요","래요")}. 같이 가 볼래요?\n${location.origin}/test/r/${a[2]}${a[3]}/?vs=${a.join('')}`}const b=R[own(S.a).b];const o=own(S.a);return`우리 빈집은 ${o.g.loc+o.c}, "${LOC[o.g.loc][0]} ${HT[o.c][0]}"이래요. 이 집, 어떻게 고치면 좋을까요?\n${location.origin}/test/r/${(o.g.loc+o.c).toLowerCase()}/`};
+const shareText=()=>{if(S.v=='live'){const a=norm(S.a),k=rank(a)[0].k;return`나에게 맞는 유휴하우스는 ${H[k][0]}! 나는 ${jo(TY[a[2]][a[3]][0],"이래요","래요")}. 같이 가 볼래요?\n${location.origin}${pathOf('live',a.join(''))}`}const b=R[own(S.a).b];const o=own(S.a);return`우리 빈집은 ${o.g.loc+o.c}, "${LOC[o.g.loc][0]} ${HT[o.c][0]}"이래요. 이 집, 어떻게 고치면 좋을까요?\n${location.origin}${pathOf('own',o.g.loc+o.c)}`};
 function draw(f){let h;
 if(S.v=='home')h=`<div class="pop"><span class="chip dot">유휴 시골집 테스트</span><h1>시골집이랑 나,<br>무슨 사이?</h1><p>2분 테스트로 알아보는 나와 시골집의 궁합</p></div>
 <div class="two pp"><div class="pc y"><span class="tt">시골살이 성향 테스트</span><div class="pile" aria-hidden="true"><span>골목마다 인사하는 산책왕</span><span>오일장 단골 후보</span><span>이불 속 평화주의자</span><span>장작 소리 수집가</span><span>소문 안 내는 미식가</span></div><h2>나랑 찰떡인<br>시골집은?</h2><button class="btn go" data-do="live">성향 테스트 하러 가기 →</button><small>살아 보고 싶은 사람 · 9문항 · 로그인 없음</small></div>
@@ -173,13 +173,24 @@ h=`${top2}<div class="pair"><div class="or"><span class="chip dot">우리 빈집
 <div class="two" style="margin-top:40px"><div class="card"><h3>맡기기 전에 확인할 것</h3><ul>${fl.map(x=>`<li>${x}</li>`).join('')}</ul></div>
 ${say(`${L[1]}에 빈집이 있어요. 상태는 ${g.cond}, 명의는 ${g.own}입니다. 디자인은 ${AX2[1][r.c[1]=='W'?2:4]}, 공사는 ${AX2[0][r.c[0]=='K'?2:4]} 쪽을 생각해요. ${b[0]}이 가능할지 상담받고 싶어요.`)}</div>
 <div class="card" style="margin-top:14px"><h3>가족 생각은 어때요?</h3><p>나는 "${W[g.wish]}"을 골랐어요. 가족이 바라는 모습도 골라 보세요.</p><div class="btns">${Object.keys(W).map(k=>`<button class="btn ${S.fam==k?'o':'l'}" aria-pressed="${S.fam==k}" data-fam="${k}">${W[k]}</button>`).join('')}</div>${S.fam?`<p><b>${S.fam==g.wish?'바라는 게 같아요. 이제 누가 연락을 맡을지만 정하면 돼요.':S.fam=='N'?'세 가지 방식 모두 집에 다시 사람이 살게 돼요. 가족과는 비용을 어떻게 할지만 더 이야기해 보세요.':`가족에게는 ${R[S.fam][0]}도 함께 보여 주세요. ${R[S.fam][10]}`}</b></p>`:''}</div>${last('우리 집도 가능할까요?','주소와 사진으로 무료 분석을 받아 보거나, 바로 상담해 보세요.',`<a class="btn" href="${Y}AI.html">AI 분석하기 →</a><a class="btn" href="${Y}Consult.html">상담하기 →</a>`)}`}
-app.innerHTML=h;if(f){scrollTo({top:0,behavior:'instant'});app.focus({preventScroll:true})}}
+app.innerHTML=h;nav();if(f){scrollTo({top:0,behavior:'instant'});app.focus({preventScroll:true})}}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;let f=true;
 if(d.a!=null){S.a[S.i]=+d.a;S.i++}else if(d.fam){S.fam=d.fam;f=false}else if(['live','own','home'].includes(d.do))S=fresh(d.do);else if(d.do=='again')S={...fresh(S.v),vs:S.vs};else if(d.do=='back'){if(S.i)S.i--;else S=fresh('home')}else if(d.do=='try')S={...fresh(S.v),vs:S.v=='live'?{a:S.sh}:null};else if(d.do=='vs'){S={...fresh('live'),vs:{a:norm(S.a)}}}else if(d.do=='ok'){S.ok=1;f=false}else if(d.do=='share'){const t=shareText(),say=x=>{b.textContent=x;setTimeout(()=>b.textContent='결과 공유하기',3000)},cp=()=>navigator.clipboard.writeText(t).then(()=>say('복사했어요. 붙여넣어 보내세요'),()=>say('복사하지 못했어요'));if(navigator.share&&matchMedia('(pointer:coarse)').matches)navigator.share({text:t}).catch(e=>{if(e.name!='AbortError')cp()});else cp();return}else if(d.do=='copy'){navigator.clipboard.writeText(document.getElementById('say').textContent).then(()=>b.textContent='복사했어요',()=>b.textContent='길게 눌러 복사해 주세요');return}else return;draw(f)});
-// 주소로 시작: ?t=stay 입주자, ?t=home 빈집, vs=(입주자)·r=(빈집) 보낸 사람의 답. 집 상세를 보고 돌아와도 결과가 남게 탭 안에만 저장한다.
-const qs=new URLSearchParams(location.search),vs0=qs.get('vs')||'',key='yh-test'+location.search;
-try{const d=JSON.parse(sessionStorage.getItem(key));if(d&&d.k==2)S=d.S;else throw 0}catch{if(qs.get('t')=='stay'){S=fresh('live');if(/^[0-3]{3}[01][0-2]{2}[01]$/.test(vs0)){S.sh=[...vs0].map(Number);S.i=99}}else if(qs.get('t')=='home'){S=fresh('own');const c=qs.get('r')||'';if(/^[SMFT][KN][WC][RG]$/.test(c)){S.sh=c;S.i=99}}}
-addEventListener('pagehide',()=>{try{sessionStorage.setItem(key,JSON.stringify({k:2,S}))}catch{}});
+// 주소 규칙: 첫 화면 /test/, 문항 /test/?t=stay|home, 결과 /test/r/.../ (공유 주소와 같음). 어느 화면에서 브라우저로 공유해도 보이는 화면이 간다.
+// 끝낸 내 결과만 탭 안에 저장한다(집 상세를 보고 돌아올 때). 풀던 문항은 저장하지 않아 다시 들어오면 1번부터 시작한다.
+const MINE='yh-test-mine',idOf=()=>S.v=='live'?(S.sh||norm(S.a)).join(''):S.sh||(o=>o.g.loc+o.c)(own(S.a));
+const pathOf=(v,id)=>v=='live'?`/test/r/${id[2]}${id[3]}/?vs=${id}`:`/test/r/${id.toLowerCase()}/`;
+function nav(){const done=S.v!='home'&&(S.sh||S.i>=list().length),to=S.v=='home'?'/test/':done?pathOf(S.v,idOf()):`/test/?t=${S.v=='live'?'stay':'home'}`;
+if(location.pathname+location.search!=to||!done)try{history.replaceState({vs:done?null:S.vs},'',to)}catch{}
+const full=location.origin+to;document.querySelector('link[rel=canonical]').href=full;document.querySelector('meta[property="og:url"]').content=full;
+if(done&&!S.sh)try{sessionStorage.setItem(MINE,JSON.stringify({k:3,id:idOf(),S}))}catch{}}
+const qs=new URLSearchParams(location.search),t0=qs.get('t'),id0=qs.get('vs')||qs.get('r')||'',ok0=t0=='stay'?/^[0-3]{3}[01][0-2]{2}[01]$/.test(id0):/^[SMFT][KN][WC][RG]$/.test(id0);
+if(t0=='stay'||t0=='home'){S=fresh(t0=='stay'?'live':'own');
+if(ok0){let m;try{m=JSON.parse(sessionStorage.getItem(MINE))}catch{}
+if(m&&m.k==3&&m.id==id0&&m.S.v==S.v)S=m.S;else{S.sh=t0=='stay'?[...id0].map(Number):id0;S.i=99}}
+else if(t0=='stay'&&history.state&&history.state.vs)S.vs=history.state.vs}
+// 뒤로 가기로 풀던 화면이 되살아나면 1번부터
+addEventListener('pageshow',e=>{if(e.persisted&&S.v!='home'&&!S.sh&&S.i&&S.i<list().length){S={...fresh(S.v),vs:S.vs};draw()}});
 draw();
 }
 </script></body></html>
