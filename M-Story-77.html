@@ -339,5 +339,7 @@ html.yh-anim .yh-rv.yh-done{visibility:visible;translate:none}
   },{passive:true});
 })();
 </script>
+<!-- yh-foot: 푸터가 보이는 동안 페이지 바깥 바탕색을 주황으로(아이폰 주소창 뒤 베이지 띠 방지) -->
+<script id="yh-foot">(function(){var f=document.querySelector('footer');if(!f||!window.IntersectionObserver||!matchMedia('(max-width: 767px)').matches)return;new IntersectionObserver(function(e){var on=e[e.length-1].intersectionRatio>=.6;document.documentElement.style.backgroundColor=on?'#FF4100':'';document.body.style.backgroundColor=on?'#FF4100':'';},{threshold:[0,.6]}).observe(f);})();</script>
 </body>
 </html>
